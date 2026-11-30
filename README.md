@@ -1,28 +1,35 @@
 # Julekuler 2026
 
-Aksjekonkurranse: hver spiller velger 5 europeiske aksjer long og 5 short. Perioden er 2.–24. desember 2026, med sluttkurs 1. desember som start. Hver posisjon er 10 000 kr fiktivt, og alt regnes om til NOK.
+Aksjekonkurranse der hver deltaker velger 5 europeiske aksjer long og 5 short.
+- **Periode:** 2.–24. desember 2026. Startkurs er sluttkursen 1. desember.
+- **Innsats:** 10 000 kr fiktivt i hver posisjon.
+- **Valuta:** Alt regnes om til NOK.
 
-**Live:** https://ckoomen01.github.io/julekuler-2026/
+- **Dashboard:** https://ckoomen01.github.io/julekuler-2026/
+- **Admin (bare for den som har nøkkelen):** https://ckoomen01.github.io/julekuler-2026/admin.html
 
 ## Mapper
 
 | Sti | Hva |
 |---|---|
 | `julekuler-2026.html` | Det ferdige dashboardet. Én fil som kan åpnes direkte i nettleseren. Genereres automatisk. |
-| `kilde/data/picks.csv` | **Spillernes valg.** Én linje per aksje: `spiller,retning,ticker` |
+| `admin.html` | Adminsiden for å legge inn og låse porteføljene. Genereres automatisk. |
+| `kilde/data/picks.json` | Deltakere og porteføljer. Skrives av adminsiden og låses der. |
 | `kilde/data/innstillinger.json` | Datoer, innsats per posisjon og GitHub-repo |
 | `kilde/data/kurser.json` | Hentede kurser og valuta. Genereres automatisk. |
-| `kilde/mal/dashboard.html` | Malen for dashboardet. Design og beregninger ligger her. |
-| `kilde/scripts/oppdater.py` | Henter kurser fra Yahoo Finance og bygger HTML-filen |
+| `kilde/mal/` | Malene for dashboardet og adminsiden (design og beregninger) |
+| `kilde/scripts/oppdater.py` | Finner aksjene, henter kurser fra Yahoo Finance og bygger HTML-filene |
 | `.github/workflows/oppdater.yml` | Kjører skriptet hver time i børstiden og publiserer på GitHub Pages |
 
-## Legge inn eller endre picks
+## Legge inn porteføljene
 
-1. Gå til *Legg inn picks* på nettsiden og fyll inn navn og tickere. Linjene lages automatisk.
-2. Åpne `kilde/data/picks.csv` på GitHub (blyant-ikonet), lim inn linjene nederst og trykk *Commit changes*.
-3. Etter 1–2 minutter er siden oppdatert. Tickere som ikke finnes vises som varsel øverst på siden.
+1. Lag en GitHub-nøkkel (fine-grained token) med tilgang bare til dette repoet og *Contents: Read and write*. Adminsiden har en lenke og forklaring.
+2. Åpne adminsiden og logg inn med nøkkelen. Bare den som har skrivetilgang til repoet kan lagre.
+3. Legg inn deltakerne og skriv tickerne **slik de står på børsen**, f.eks. `EQNR` (Oslo Børs), `NOVO B` (København), `VOLV B` (Stockholm), `SAP` (Xetra), `SHEL` (London) eller `ROG` (SIX). Velg børs for hver aksje.
+4. Trykk **Lagre utkast**. Etter 1–2 minutter vises ✓ og selskapsnavnet ved hver aksje som ble funnet.
+5. Når alle har ✓, trykker du **Lås porteføljene** før børsåpning 2. desember.
 
-Tickere følger Yahoo Finance, f.eks. `EQNR.OL`, `ASML.AS`, `NOVO-B.CO`, `SAP.DE`, `SHEL.L` og `RO.SW`.
+Etter låsing kan porteføljene ikke endres fra adminsiden. Dashboardet viser tidspunktet for låsingen og et fingeravtrykk (SHA-256) av porteføljene. Hvis filen likevel endres, viser dashboardet en rød advarsel. Hele endringsloggen ligger åpent på GitHub.
 
 ## Kjøre lokalt
 

@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add julekuler-2026.html kilde/data/kurser.json
+          git add julekuler-2026.html admin.html kilde/data/kurser.json
           if git diff --cached --quiet; then
             echo "Ingen endringer"
           else
@@ -56,6 +56,7 @@ jobs:
           mkdir -p _site
           cp julekuler-2026.html _site/index.html
           cp julekuler-2026.html _site/julekuler-2026.html
+          cp admin.html _site/admin.html
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

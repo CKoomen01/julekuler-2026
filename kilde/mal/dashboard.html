@@ -168,6 +168,22 @@ textarea{width:100%;min-height:200px;font:13px/1.5 ui-monospace,Consolas,monospa
 code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 .rules p,.rules li{color:var(--text-2)}
 footer{padding:36px 0 48px;color:var(--muted);font-size:.84rem;text-align:center}
+footer a{color:var(--muted)}
+.notice.err{border-color:color-mix(in oklab,var(--neg) 55%,var(--border));background:color-mix(in oklab,var(--neg) 9%,var(--surface))}
+.dot.laast{background:var(--pine)} .dot.apen{background:var(--gold)}
+.smaa{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mini{padding:12px 10px 6px;cursor:pointer;transition:border-color .15s}
+.mini:hover,.mini:focus-visible{border-color:var(--text-2);outline:none}
+.mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 6px 4px}
+.mini-head .who{font-size:.95rem}
+.mini-head b{font-variant-numeric:tabular-nums}
+.mini-sub{padding:0 6px;font-size:.78rem;color:var(--muted);display:flex;gap:12px}
+.lin{position:relative;width:100%}
+.lin svg{display:block;width:100%;touch-action:pan-y}
+.lin .ov{outline:none}
+.lin .ov:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pf-chart{padding:8px 8px 4px;border-bottom:1px solid var(--border)}
+.fp{font-family:ui-monospace,Consolas,monospace;font-size:.82em;word-break:break-all}
 @media (max-width:560px){
   th,td{padding:8px 7px}
   .bauble{width:92px}
@@ -192,10 +208,10 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.84rem;text-align:center
 <nav class="tabs" aria-label="Seksjoner"><div class="wrap">
   <a href="#stilling">Stilling</a>
   <a href="#utvikling">Utvikling</a>
+  <a href="#hver">Hver deltaker</a>
   <a href="#dag">Dag for dag</a>
   <a href="#portefoljer">Porteføljer</a>
   <a href="#aksjer">Aksjer</a>
-  <a href="#legg-inn">Legg inn picks</a>
   <a href="#regler">Regler</a>
 </div></nav>
 
@@ -218,8 +234,13 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.84rem;text-align:center
     </div>
     <div class="card chart-card">
       <div class="legend" id="legend"></div>
-      <div id="chart"></div>
+      <div id="chart" class="lin"></div>
     </div>
+  </section>
+
+  <section id="hver">
+    <div class="sec-head"><div><h2>Hver deltaker</h2><p>Utviklingen til hver enkelt, totalt i kroner. Alle har samme skala, så de kan sammenlignes direkte. Trykk for å se porteføljen.</p></div></div>
+    <div class="smaa" id="smaa"></div>
   </section>
 
   <section id="dag">
@@ -238,42 +259,6 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.84rem;text-align:center
     <div class="card"><div class="tw"><table id="tbl-aksjer"></table></div></div>
   </section>
 
-  <section id="legg-inn">
-    <div class="sec-head"><div><h2>Legg inn picks</h2><p>Gjelder både de første spillerne og nye spillere som skal være med.</p></div></div>
-    <div class="card pad">
-      <div class="grid2">
-        <div>
-          <label for="f-navn">Navn på spiller</label>
-          <input type="text" id="f-navn" placeholder="F.eks. Ola" autocomplete="off">
-          <div class="grid2" style="margin-top:14px;gap:12px">
-            <div><label><span class="tag long">Long</span> 5 aksjer</label><div id="f-long"></div></div>
-            <div><label><span class="tag short">Short</span> 5 aksjer</label><div id="f-short"></div></div>
-          </div>
-          <p class="mut" style="font-size:.84rem;margin:8px 0 0">Bruk Yahoo Finance-tickere, f.eks. <code>EQNR.OL</code>, <code>ASML.AS</code>, <code>NOVO-B.CO</code>.</p>
-          <form id="f-sok" style="display:flex;gap:8px;margin-top:12px" target="_blank">
-            <input type="text" id="f-sokord" placeholder="Søk etter selskap på Yahoo Finance" aria-label="Søk etter ticker">
-            <button class="btn ghost" type="submit">Søk</button>
-          </form>
-          <div class="suffix" id="suffix"></div>
-        </div>
-        <div>
-          <label for="f-ut">Linjer til <code>picks.csv</code></label>
-          <textarea id="f-ut" readonly></textarea>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px">
-            <button class="btn" type="button" id="f-kopier" disabled>Kopier linjene</button>
-            <a class="btn ghost" id="f-gh" target="_blank" rel="noopener">Åpne picks.csv på GitHub ↗</a>
-          </div>
-          <ol class="steps">
-            <li>Fyll inn navn og 5 + 5 tickere. Linjene lages automatisk.</li>
-            <li>Trykk <b>Kopier linjene</b> og deretter <b>Åpne picks.csv på GitHub</b>.</li>
-            <li>Lim inn linjene nederst i filen og trykk <b>Commit changes</b>.</li>
-            <li>Om 1–2 minutter henter siden kurser og viser spilleren. Feil ticker vises som varsel øverst.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="regler" class="rules">
     <div class="sec-head"><div><h2>Regler</h2></div></div>
     <div class="card pad" id="regeltekst"></div>
@@ -286,7 +271,8 @@ const D = /*__DATA__*/null;
 (function () {
 "use strict";
 const I = D.innstillinger, STAKE = I.innsats_per_posisjon;
-const AK = D.aksjer || {}, FX = D.fx || {}, SMAA = D.smaa_enheter || {};
+const AK = D.aksjer || {}, FX = D.fx || {}, SMAA = D.smaa_enheter || {}, LAAS = D.laas || {};
+const BORSNAVN = Object.fromEntries((D.borser || []).map(b => [b.kode, b.navn]));
 const $ = s => document.querySelector(s);
 const el = (tag, attrs, ...kids) => {
   const e = document.createElement(tag);
@@ -355,16 +341,17 @@ const N = AKSE.length, SIST = AKSE[N - 1];
 const startet = N > 1;
 
 /* ---------- beregning ---------- */
-function posisjon(t, retning) {
-  const a = AK[t] || {}, s = retning === "long" ? 1 : -1;
+function posisjon(id, retning) {
+  const a = AK[id] || {}, s = retning === "long" ? 1 : -1, t = id;
   const b0 = lokal(t, I.basisdato), n0 = iNok(t, I.basisdato);
   const verdier = AKSE.map(d => { const n = iNok(t, d); return n == null || !n0 ? 0 : STAKE * s * (n / n0 - 1); });
   const l1 = lokal(t, SIST), n1 = iNok(t, SIST);
   const retLok = b0 && l1 != null ? l1 / b0 - 1 : null;
   const retNok = n0 && n1 != null ? n1 / n0 - 1 : null;
   return {
-    t, retning, navn: a.navn || t, valuta: a.valuta || "", bors: a.bors || "",
-    feil: a.feil || (!AK[t] ? "Ikke hentet ennå" : b0 == null ? "Mangler startkurs" : null),
+    id, t: a.ticker || id.split(":").slice(1).join(":"), retning, navn: a.navn || id, valuta: a.valuta || "",
+    bors: a.bors || id.split(":")[0], borsNavn: BORSNAVN[a.bors || id.split(":")[0]] || "",
+    feil: (a.feil && !Object.keys(a.kurser || {}).length ? a.feil : null) || (!AK[id] ? "Ikke hentet ennå" : b0 == null ? "Mangler startkurs" : null),
     start: b0, siste: l1, retLok, retNok,
     fxEff: retNok != null && retLok != null ? (1 + retNok) / (1 + retLok) - 1 : null,
     gevinst: verdier[N - 1], iDag: N > 1 ? verdier[N - 1] - verdier[N - 2] : 0, verdier
@@ -394,12 +381,15 @@ function header() {
   const gammel = oppd && (Date.now() - oppd) > 26 * 36e5;
   if (oppd) chips.append(el("span", { class: "chip" }, el("span", { class: "dot" + (gammel ? " stale" : "") }), "Oppdatert ",
     el("b", { text: oppd.toLocaleString("nb-NO", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Oslo" }) })));
+  if (n) chips.append(LAAS.laast
+    ? el("a", { class: "chip", href: "#regler", style: "text-decoration:none" }, el("span", { class: "dot laast" }), "🔒 Låst ", el("b", { text: new Date(LAAS.tid).toLocaleString("nb-NO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Oslo" }) }))
+    : el("span", { class: "chip" }, el("span", { class: "dot apen" }), "Ikke låst ennå"));
   chips.append(el("span", { class: "chip" }, startet ? "Handelsdag " : "Starter ", el("b", { text: startet ? String(N - 1) : "onsdag 2. desember" })));
   if (dagerIgjen > 0) chips.append(el("span", { class: "chip" }, el("b", { text: String(dagerIgjen) }), dagerIgjen === 1 ? " dag til julaften" : " dager til julaften"));
   else chips.append(el("span", { class: "chip" }, el("b", { text: "God jul! 🎄" }), " Konkurransen er ferdig"));
 
   const box = $("#baubles");
-  if (!n) { box.append(el("div", { class: "empty" }, "Ingen spillere ennå. ", el("a", { href: "#legg-inn", text: "Legg inn picks →" }))); return; }
+  if (!n) { box.append(el("div", { class: "empty" }, "Ingen deltakere ennå. Porteføljene legges inn av admin.")); return; }
   const maks = Math.max(...RANG.map(s => Math.abs(s.total)), 1);
   RANG.forEach((s, r) => {
     const tråd = startet ? 18 + Math.round(36 * (1 - (s.total + maks) / (2 * maks))) : 22 + (r % 2) * 14;
@@ -428,11 +418,11 @@ function header() {
 function varsler() {
   const liste = [...(D.advarsler || [])];
   const sett = new Set();
-  for (const s of SP) for (const p of [...s.long, ...s.short]) if (p.feil && !sett.has(p.t)) { sett.add(p.t); liste.push(`${p.t}: ${p.feil}`); }
+  for (const s of SP) for (const p of [...s.long, ...s.short]) if (p.feil && !sett.has(p.id)) { sett.add(p.id); liste.push(`${p.t} (${p.borsNavn || p.bors}): ${p.feil}`); }
   const box = $("#varsler");
   if (liste.length) {
     const ul = el("ul"); liste.forEach(t => ul.append(el("li", { text: t })));
-    box.append(el("div", { class: "notice", role: "status" }, el("b", { text: "Sjekk dette:" }), ul));
+    box.append(el("div", { class: "notice" + (LAAS.laast && !LAAS.ok ? " err" : ""), role: "status" }, el("b", { text: "Sjekk dette:" }), ul));
   }
   if (!startet && SP.length) box.append(el("div", { class: "notice info" }, el("b", { text: "Før start: " }),
     "Startkursen er sluttkursen tirsdag 1. desember. Fram til børsslutt viser siden siste kjente kurs som startkurs. Gevinstene begynner å telle fra onsdag 2. desember."));
@@ -458,7 +448,7 @@ function stilling() {
 }
 
 /* ---------- graf ---------- */
-let modus = "total", tipIdx = null;
+let modus = "total";
 function niceTicks(min, max, n) {
   const span = max - min || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
   const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
@@ -466,79 +456,97 @@ function niceTicks(min, max, n) {
   for (let v = lo; v <= hi + step / 2; v += step) out.push(Math.round(v * 1e6) / 1e6);
   return out;
 }
-function graf() {
-  const box = $("#chart"); box.textContent = "";
-  const leg = $("#legend"); leg.textContent = "";
-  if (!SP.length) { box.append(el("div", { class: "chart-empty", text: "Grafen vises når spillerne har lagt inn picks." })); return; }
-  if (SP.length > 1) SP.forEach(s => leg.append(el("span", {}, el("i", { style: `background:${farge(s.i)}` }), s.navn)));
-  if (!startet) { box.append(el("div", { class: "chart-empty", text: "Utviklingen vises fra første handelsdag, onsdag 2. desember." })); return; }
-  const W = Math.max(box.clientWidth, 300), H = W < 560 ? 290 : 370, direkte = SP.length <= 4;
-  const m = { t: 14, r: direkte ? (W < 560 ? 70 : 96) : 18, b: 30, l: W < 560 ? 48 : 62 };
+/* Generisk linjediagram med trådkors og verktøytips.
+   serier: [{ navn, farge, verdier, bredde?, strek? }] */
+function linjediagram(box, serier, o = {}) {
+  box.textContent = "";
+  const W = Math.max(box.clientWidth, 240), smal = W < 560, kompakt = !!o.kompakt;
+  const H = o.hoyde || (smal ? 290 : 370);
+  const direkte = !!o.direkte && serier.length <= 4;
+  const m = kompakt ? { t: 8, r: 12, b: 22, l: 46 }
+    : { t: 14, r: direkte ? (smal ? 70 : 96) : 18, b: 30, l: smal ? 48 : 62 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const vals = SP.flatMap(s => s.serie[modus]);
-  const ticks = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals), W < 560 ? 4 : 6);
+  const vals = serier.flatMap(s => s.verdier);
+  const [lo, hi] = o.yDomene || [Math.min(0, ...vals), Math.max(0, ...vals)];
+  const ticks = niceTicks(lo, hi, kompakt ? 3 : smal ? 4 : 6);
   const y0 = ticks[0], y1 = ticks[ticks.length - 1];
   const X = j => m.l + (N === 1 ? iw / 2 : (j / (N - 1)) * iw);
   const Y = v => m.t + ih - ((v - y0) / (y1 - y0 || 1)) * ih;
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Linjediagram over akkumulert gevinst per spiller" });
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria || "Linjediagram" });
   for (const v of ticks) {
     svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--grid)", "stroke-width": 1 }));
     const tx = sv("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 11 });
     tx.textContent = krKort(v); svg.append(tx);
   }
-  const hopp = Math.ceil(N / Math.floor(iw / 44));
+  const hopp = kompakt ? N : Math.ceil(N / Math.max(1, Math.floor(iw / 44)));
   AKSE.forEach((d, j) => {
-    if (j !== N - 1 && (j % hopp || N - 1 - j < hopp)) return;
-    const tx = sv("text", { x: X(j), y: H - 10, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11 });
+    if (kompakt ? j !== 0 && j !== N - 1 : j !== N - 1 && (j % hopp || N - 1 - j < hopp)) return;
+    const anker = kompakt ? (j === 0 ? "start" : "end") : "middle";
+    const tx = sv("text", { x: X(j), y: H - (kompakt ? 6 : 10), "text-anchor": anker, fill: "var(--muted)", "font-size": 11 });
     tx.textContent = j === 0 ? "Start" : dKort(d); svg.append(tx);
   });
   const crossV = sv("line", { y1: m.t, y2: m.t + ih, stroke: "var(--text-2)", "stroke-width": 1, opacity: 0 });
   svg.append(crossV);
-  const rekkef = [...SP].sort((a, b) => a.serie[modus][N - 1] - b.serie[modus][N - 1]);
-  for (const s of rekkef) {
-    const d = s.serie[modus].map((v, j) => (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
-    svg.append(sv("path", { d, fill: "none", stroke: farge(s.i), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    svg.append(sv("circle", { cx: X(N - 1), cy: Y(s.serie[modus][N - 1]), r: 4, fill: farge(s.i), stroke: "var(--surface)", "stroke-width": 2 }));
+  const sist = s => s.verdier[N - 1];
+  for (const s of [...serier].sort((a, b) => (a.bredde || 2) - (b.bredde || 2) || sist(a) - sist(b))) {
+    const d = s.verdier.map((v, j) => (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    const attr = { d, fill: "none", stroke: s.farge, "stroke-width": s.bredde || 2, "stroke-linejoin": "round", "stroke-linecap": "round" };
+    if (s.strek) attr["stroke-dasharray"] = s.strek;
+    svg.append(sv("path", attr));
+    svg.append(sv("circle", { cx: X(N - 1), cy: Y(sist(s)), r: 4, fill: s.farge, stroke: "var(--surface)", "stroke-width": 2 }));
   }
   if (direkte) {
-    const lab = SP.map(s => ({ s, y: Y(s.serie[modus][N - 1]) })).sort((a, b) => a.y - b.y);
+    const lab = serier.map(s => ({ s, y: Y(sist(s)) })).sort((a, b) => a.y - b.y);
     for (let k = 1; k < lab.length; k++) if (lab[k].y - lab[k - 1].y < 15) lab[k].y = lab[k - 1].y + 15;
     const over = lab.length ? lab[lab.length - 1].y - (m.t + ih) : 0;
     if (over > 0) lab.forEach(l => l.y -= over);
     for (const l of lab) {
       const tx = sv("text", { x: X(N - 1) + 9, y: l.y + 4, fill: "var(--text-2)", "font-size": 12, "font-weight": 600 });
-      tx.textContent = l.s.navn.length > 11 && W < 560 ? l.s.navn.slice(0, 10) + "…" : l.s.navn; svg.append(tx);
+      tx.textContent = l.s.navn.length > 11 && smal ? l.s.navn.slice(0, 10) + "…" : l.s.navn; svg.append(tx);
     }
   }
-  const prikker = SP.map(s => { const c = sv("circle", { r: 4.5, fill: farge(s.i), stroke: "var(--surface)", "stroke-width": 2, opacity: 0 }); svg.append(c); return c; });
+  const prikker = serier.map(s => { const c = sv("circle", { r: 4.5, fill: s.farge, stroke: "var(--surface)", "stroke-width": 2, opacity: 0 }); svg.append(c); return c; });
   const ov = sv("rect", { x: m.l - 10, y: m.t, width: iw + 20, height: ih, fill: "transparent", class: "ov", tabindex: 0, "aria-label": "Bruk piltastene for å se verdier per dag" });
   svg.append(ov);
   box.append(svg);
   const tip = el("div", { class: "tip", role: "status" }); box.append(tip);
+  let idx = null;
   const vis = j => {
-    tipIdx = j;
+    idx = j;
     crossV.setAttribute("x1", X(j)); crossV.setAttribute("x2", X(j)); crossV.setAttribute("opacity", .5);
-    SP.forEach((s, k) => { prikker[k].setAttribute("cx", X(j)); prikker[k].setAttribute("cy", Y(s.serie[modus][j])); prikker[k].setAttribute("opacity", 1); });
+    serier.forEach((s, k) => { prikker[k].setAttribute("cx", X(j)); prikker[k].setAttribute("cy", Y(s.verdier[j])); prikker[k].setAttribute("opacity", 1); });
     tip.textContent = "";
     tip.append(el("div", { class: "td", text: j === 0 ? "Start (sluttkurs 1. desember)" : dLang(AKSE[j]) }));
-    [...SP].sort((a, b) => b.serie[modus][j] - a.serie[modus][j]).forEach(s =>
-      tip.append(el("div", { class: "tr" }, el("i", { style: `background:${farge(s.i)}` }), el("b", { class: cls(s.serie[modus][j]), text: kr(s.serie[modus][j]) }), el("span", { text: s.navn }))));
+    [...serier].sort((a, b) => b.verdier[j] - a.verdier[j]).forEach(s =>
+      tip.append(el("div", { class: "tr" }, el("i", { style: `background:${s.farge}` }), el("b", { class: cls(s.verdier[j]), text: kr(s.verdier[j]) }), el("span", { text: s.navn }))));
     const bw = box.clientWidth, sx = X(j) * (bw / W), tw = tip.offsetWidth;
-    tip.style.left = Math.min(Math.max(sx + 14 + tw > bw ? sx - tw - 14 : sx + 14, 0), bw - tw) + "px";
+    tip.style.left = Math.min(Math.max(sx + 14 + tw > bw ? sx - tw - 14 : sx + 14, 0), Math.max(0, bw - tw)) + "px";
     tip.style.top = (m.t + 4) * (bw / W) + "px";
     tip.style.opacity = 1;
   };
-  const skjul = () => { tipIdx = null; tip.style.opacity = 0; crossV.setAttribute("opacity", 0); prikker.forEach(p => p.setAttribute("opacity", 0)); };
+  const skjul = () => { idx = null; tip.style.opacity = 0; crossV.setAttribute("opacity", 0); prikker.forEach(p => p.setAttribute("opacity", 0)); };
   const fraEvent = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width); return Math.max(0, Math.min(N - 1, Math.round(((x - m.l) / iw) * (N - 1)))); };
   ov.addEventListener("pointermove", e => vis(fraEvent(e)));
   ov.addEventListener("pointerdown", e => vis(fraEvent(e)));
   ov.addEventListener("pointerleave", skjul);
-  ov.addEventListener("focus", () => vis(tipIdx ?? N - 1));
+  ov.addEventListener("focus", () => vis(idx ?? N - 1));
   ov.addEventListener("blur", skjul);
+  ov.addEventListener("click", e => e.stopPropagation());
   ov.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); vis(Math.max(0, Math.min(N - 1, (tipIdx ?? N - 1) + (e.key === "ArrowLeft" ? -1 : 1)))); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); vis(Math.max(0, Math.min(N - 1, (idx ?? N - 1) + (e.key === "ArrowLeft" ? -1 : 1)))); }
     if (e.key === "Escape") skjul();
   });
+}
+
+/* Hovedgraf: alle deltakere sammenlignet */
+function graf() {
+  const box = $("#chart"), leg = $("#legend");
+  box.textContent = ""; leg.textContent = "";
+  if (!SP.length) { box.append(el("div", { class: "chart-empty", text: "Grafen vises når porteføljene er lagt inn." })); return; }
+  if (SP.length > 1) SP.forEach(s => leg.append(el("span", {}, el("i", { style: `background:${farge(s.i)}` }), s.navn)));
+  if (!startet) { box.append(el("div", { class: "chart-empty", text: "Utviklingen vises fra første handelsdag, onsdag 2. desember." })); return; }
+  linjediagram(box, SP.map(s => ({ navn: s.navn, farge: farge(s.i), verdier: s.serie[modus] })),
+    { direkte: true, aria: "Akkumulert gevinst per deltaker" });
 }
 $("#seg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -546,6 +554,39 @@ $("#seg").addEventListener("click", e => {
   for (const x of $("#seg").children) x.setAttribute("aria-pressed", String(x === b));
   graf();
 });
+
+/* Små grafer: én per deltaker, felles skala */
+function smaa() {
+  const box = $("#smaa"); box.textContent = "";
+  if (!SP.length) { box.append(el("div", { class: "card pad mut", text: "Vises når porteføljene er lagt inn." })); return; }
+  const alle = SP.flatMap(s => s.serie.total);
+  const dom = [Math.min(0, ...alle), Math.max(0, ...alle)];
+  RANG.forEach((s, r) => {
+    const g = el("div", { class: "lin" });
+    const kort = el("div", { class: "card mini", tabindex: 0, role: "button", "aria-label": `Se porteføljen til ${s.navn}` },
+      el("div", { class: "mini-head" }, el("span", { class: "who" }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), `${r + 1}. ${s.navn}`), el("b", { class: cls(s.total), text: kr(s.total) })),
+      el("div", { class: "mini-sub" }, el("span", {}, "Long ", num(s.L, kr)), el("span", {}, "Short ", num(s.S, kr))),
+      g);
+    const aapne = () => { velgPf(s.i); $("#portefoljer").scrollIntoView(); };
+    kort.addEventListener("click", aapne);
+    kort.addEventListener("keydown", e => { if (e.key === "Enter") aapne(); });
+    box.append(kort);
+    if (!startet) g.append(el("div", { class: "chart-empty", style: "padding:40px 8px", text: "Starter 2. desember" }));
+    else linjediagram(g, [{ navn: "Totalt", farge: farge(s.i), verdier: s.serie.total }], { kompakt: true, hoyde: 150, yDomene: dom, aria: `Utvikling for ${s.navn}` });
+  });
+}
+
+/* Graf for én deltaker: totalt, long og short */
+const smalSkjerm = () => innerWidth < 560;
+function pfGraf(s) {
+  const box = $("#pf-graf"); if (!box || !s) return;
+  if (!startet) { box.textContent = ""; box.append(el("div", { class: "chart-empty", style: "padding:40px 8px", text: "Grafen vises fra første handelsdag, onsdag 2. desember." })); return; }
+  linjediagram(box, [
+    { navn: "Totalt", farge: farge(s.i), verdier: s.serie.total, bredde: 3 },
+    { navn: "Long", farge: "var(--text-2)", verdier: s.serie.long, bredde: 1.5 },
+    { navn: "Short", farge: "var(--text-2)", verdier: s.serie.short, bredde: 1.5, strek: "5 4" }
+  ], { direkte: true, hoyde: smalSkjerm() ? 240 : 280, aria: `Utvikling for ${s.navn}: totalt, long og short` });
+}
 
 /* ---------- dag for dag ---------- */
 function dagForDag() {
@@ -580,7 +621,7 @@ function posTabell(liste, retning) {
   t.append(el("thead", {}, el("tr", {}, ...["Aksje", "Valuta", "Start", "Siste", "Kurs", "Valuta-effekt", "I NOK", "Gevinst", "I dag", ""].map(h => el("th", { text: h })))));
   const tb = el("tbody");
   for (const p of liste) tb.append(el("tr", {},
-    el("td", {}, el("span", { class: "tk", text: p.t }), el("span", { class: "nm", text: p.navn !== p.t ? p.navn : (p.bors || "") }), p.feil ? el("span", { class: "err", text: p.feil }) : null),
+    el("td", {}, el("span", { class: "tk", text: p.t }), el("span", { class: "nm", text: `${p.navn !== p.id ? p.navn + " · " : ""}${p.borsNavn || p.bors}` }), p.feil ? el("span", { class: "err", text: p.feil }) : null),
     el("td", { class: "mut", text: p.valuta }), el("td", { class: "num", text: pris(p.start) }), el("td", { class: "num", text: pris(p.siste) }),
     el("td", {}, num(p.retLok, pct)), el("td", {}, num(p.fxEff, pct)), el("td", {}, num(p.retNok, pct)),
     el("td", { style: "font-weight:700" }, num(p.gevinst, kr)), el("td", {}, num(p.iDag, kr)), el("td", {}, spark(p.verdier))));
@@ -600,6 +641,12 @@ function velgPf(i) {
     el("div", { class: "kpi" }, el("small", { text: "Totalt" }), el("b", {}, num(s.total, kr))),
     el("div", { class: "kpi" }, el("small", { text: "Avkastning" }), el("b", {}, num(s.pct, pct))),
     el("div", { class: "kpi" }, el("small", { text: "Siste dag" }), el("b", {}, num(s.iDag, kr)))));
+  const leg = el("div", { class: "legend", style: "padding:4px 8px 6px" },
+    el("span", {}, el("i", { style: `background:${farge(s.i)};height:3px` }), "Totalt"),
+    el("span", {}, el("i", { style: "background:var(--text-2)" }), "Long"),
+    el("span", {}, el("i", { style: "background:repeating-linear-gradient(90deg,var(--text-2) 0 5px,transparent 5px 9px)" }), "Short"));
+  box.append(el("div", { class: "pf-chart" }, leg, el("div", { class: "lin", id: "pf-graf" })));
+  pfGraf(s);
   box.append(el("div", { class: "pf-body" },
     el("h4", {}, el("span", { class: "tag long", text: "Long" }), "tjener når kursen stiger"), posTabell(s.long, "long"),
     el("h4", {}, el("span", { class: "tag short", text: "Short" }), "tjener når kursen faller"), posTabell(s.short, "short")));
@@ -618,62 +665,20 @@ function portefoljer() {
 function aksjer() {
   const map = new Map();
   for (const s of SP) for (const p of [...s.long, ...s.short]) {
-    if (!map.has(p.t)) map.set(p.t, { p, long: [], short: [] });
-    map.get(p.t)[p.retning].push(s);
+    if (!map.has(p.id)) map.set(p.id, { p, long: [], short: [] });
+    map.get(p.id)[p.retning].push(s);
   }
   const rader = [...map.values()].sort((a, b) => (b.p.retNok ?? -9) - (a.p.retNok ?? -9));
   const t = $("#tbl-aksjer");
-  t.append(el("thead", {}, el("tr", {}, ...["Aksje", "Børs", "Kurs", "I NOK", "Long", "Short"].map((h, i) => el("th", { text: h, class: i > 3 ? "l" : "" })))));
+  t.append(el("thead", {}, el("tr", {}, ...["Aksje", "Børs", "Kurs", "I NOK", "Long", "Short"].map((h, i) => el("th", { text: h, class: i > 3 || i === 1 ? "l" : "" })))));
   const tb = el("tbody");
   if (!rader.length) tb.append(el("tr", {}, el("td", { colspan: 6, class: "mut", text: "Ingen aksjer valgt ennå." })));
   const folk = arr => { const td = el("td", { class: "l" }); arr.forEach((s, k) => td.append(el("span", { class: "who", style: "margin-right:10px;font-weight:500" }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), s.navn))); if (!arr.length) td.append(el("span", { class: "mut", text: "–" })); return td; };
   for (const r of rader) tb.append(el("tr", {},
     el("td", {}, el("span", { class: "tk", text: r.p.t }), el("span", { class: "nm", text: r.p.navn })),
-    el("td", { class: "mut", text: r.p.bors }), el("td", {}, num(r.p.retLok, pct)), el("td", { style: "font-weight:600" }, num(r.p.retNok, pct)),
+    el("td", { class: "mut l", text: r.p.borsNavn || r.p.bors }), el("td", {}, num(r.p.retLok, pct)), el("td", { style: "font-weight:600" }, num(r.p.retNok, pct)),
     folk(r.long), folk(r.short)));
   t.append(tb);
-}
-
-/* ---------- legg inn ---------- */
-function skjema() {
-  const kjente = {};
-  for (const t in AK) kjente[t] = AK[t].navn;
-  const lagFelt = (box, retning) => {
-    for (let k = 0; k < 5; k++) {
-      const inp = el("input", { type: "text", "data-r": retning, placeholder: `Ticker ${k + 1}`, autocomplete: "off", spellcheck: "false", "aria-label": `${retning} ticker ${k + 1}` });
-      const hint = el("span", { class: "hint" });
-      inp.addEventListener("input", () => { const v = inp.value.trim().toUpperCase(); hint.textContent = kjente[v] || ""; oppdater(); });
-      box.append(el("div", { class: "tick-row" }, inp, hint));
-    }
-  };
-  lagFelt($("#f-long"), "long"); lagFelt($("#f-short"), "short");
-  const gh = `https://github.com/${I.github_repo}/edit/${I.github_branch}/kilde/data/picks.csv`;
-  $("#f-gh").href = gh;
-  function oppdater() {
-    const navn = $("#f-navn").value.trim().replace(/[,\n\r"]/g, " ");
-    const rader = [];
-    document.querySelectorAll("#legg-inn input[data-r]").forEach(i => {
-      const t = i.value.trim().toUpperCase().replace(/\s+/g, "");
-      if (t) rader.push(`${navn || "NAVN"},${i.dataset.r},${t}`);
-    });
-    $("#f-ut").value = rader.join("\n");
-    $("#f-kopier").disabled = !rader.length || !navn;
-  }
-  $("#f-navn").addEventListener("input", oppdater);
-  $("#f-kopier").addEventListener("click", async () => {
-    const ta = $("#f-ut"), b = $("#f-kopier");
-    try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand("copy"); }
-    b.textContent = "Kopiert ✓"; setTimeout(() => b.textContent = "Kopier linjene", 1800);
-  });
-  $("#f-sok").addEventListener("submit", e => {
-    e.preventDefault();
-    const q = $("#f-sokord").value.trim(); if (!q) return;
-    window.open("https://finance.yahoo.com/lookup/equity?s=" + encodeURIComponent(q), "_blank", "noopener");
-  });
-  const suff = [["OL", "Oslo"], ["ST", "Stockholm"], ["CO", "København"], ["HE", "Helsinki"], ["DE", "Xetra"], ["PA", "Paris"], ["AS", "Amsterdam"],
-    ["BR", "Brussel"], ["MI", "Milano"], ["MC", "Madrid"], ["L", "London"], ["SW", "Sveits"], ["VI", "Wien"], ["LS", "Lisboa"], ["IR", "Dublin"], ["WA", "Warszawa"]];
-  suff.forEach(([s, b]) => $("#suffix").append(el("span", {}, el("code", { text: "." + s }), " " + b)));
-  oppdater();
 }
 
 /* ---------- regler ---------- */
@@ -686,8 +691,18 @@ function regler() {
     `Hver posisjon er en fiktiv innsats på ${nf0.format(STAKE)} kr, altså ${nf0.format(STAKE * 10)} kr per spiller. Long tjener når kursen stiger, short tjener når den faller (gevinst = −innsats × kursendring).`,
     "Alt regnes om til NOK med dagens valutakurs mot NOK. Valutabevegelser påvirker derfor resultatet. Short i en valuta som styrker seg mot NOK taper også på valutaen.",
     "Utbytte, lånekostnad og kurtasje holdes utenfor. Det er ren kursendring.",
-    "Flere kan velge samme aksje. Vinneren er den med høyest samlet gevinst i kroner etter siste handelsdag."
+    "Flere kan velge samme aksje. Vinneren er den med høyest samlet gevinst i kroner etter siste handelsdag.",
+    "Tickere skrives slik de står på børsen (f.eks. EQNR på Oslo Børs og NOVO B i København)."
   ].forEach(t => ul.append(el("li", { text: t })));
+  const hist = `https://github.com/${I.github_repo}/commits/${I.github_branch}/kilde/data/picks.json`;
+  const laas = el("div", { class: "notice " + (LAAS.laast ? (LAAS.ok ? "info" : "err") : ""), style: "margin:4px 0 14px" });
+  if (LAAS.laast) {
+    laas.append(el("b", { text: LAAS.ok ? "🔒 Porteføljene er låst og uendret. " : "⚠️ Porteføljene er endret etter låsing! " }),
+      `Låst ${new Date(LAAS.tid).toLocaleString("nb-NO", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Oslo" })}. `,
+      "Fingeravtrykk (SHA-256): ", el("span", { class: "fp", text: LAAS.fingeravtrykk || "–" }), ". ",
+      el("a", { href: hist, target: "_blank", rel: "noopener", text: "Se full endringslogg på GitHub" }), ".");
+  } else laas.append(el("b", { text: "Ikke låst ennå. " }), "Admin legger inn porteføljene og låser dem før børsåpning onsdag 2. desember. Etter låsing kan ingenting endres uten at det synes her.");
+  box.append(laas);
   box.append(ul, el("p", { class: "mut", style: "font-size:.84rem;margin-bottom:0", text: "Kurser fra Yahoo Finance. Hentes automatisk hver time i børstiden på hverdager og etter børsslutt. Kursene kan ha noe forsinkelse." }));
 }
 
@@ -700,10 +715,10 @@ function navSpy() {
   document.querySelectorAll("main section").forEach(s => obs.observe(s));
 }
 
-header(); varsler(); stilling(); graf(); dagForDag(); portefoljer(); aksjer(); skjema(); regler(); navSpy();
-$("#footer").textContent = `Julekuler 2026 · ${SP.length} spillere · Kurser: Yahoo Finance` + (D.oppdatert ? ` · Data hentet ${new Date(D.oppdatert).toLocaleString("nb-NO", { timeZone: "Europe/Oslo" })}` : "");
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(graf, 120); });
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", graf);
+header(); varsler(); stilling(); graf(); smaa(); dagForDag(); portefoljer(); aksjer(); regler(); navSpy();
+$("#footer").append(`Julekuler 2026 · ${SP.length} deltakere · Kurser: Yahoo Finance` + (D.oppdatert ? ` · Data hentet ${new Date(D.oppdatert).toLocaleString("nb-NO", { timeZone: "Europe/Oslo" })}` : "") + " · ", el("a", { href: "admin.html", text: "Admin" }));
+const alleGrafer = () => { graf(); smaa(); if (valgt != null) pfGraf(SP[valgt]); };
+let rt, sistW = innerWidth; addEventListener("resize", () => { if (innerWidth === sistW) return; sistW = innerWidth; clearTimeout(rt); rt = setTimeout(alleGrafer, 120); });
 })();
 </script>
 </body>

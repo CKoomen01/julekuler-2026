@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Julekuler Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='2' width='6' height='5' rx='1' fill='%23c9a227'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23b3262d'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f6f3ec;--surface:#fdfcf9;--surface-2:#f1ede4;--border:#e3ddd0;--text:#14110f;--text-2:#4f4c47;--muted:#7a766e;--accent:#a8232b;--pos:#14744a;--neg:#bf2c2c;--gold:#b98d1c;--shadow:0 1px 2px rgba(40,30,20,.06),0 4px 16px rgba(40,30,20,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1613;--surface:#14201b;--surface-2:#1a2923;--border:#26372f;--text:#f0efec;--text-2:#c3c2b7;--muted:#8c978f;--accent:#e6646a;--pos:#4cc38a;--neg:#ff8080;--gold:#e0b84a;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1613;--surface:#14201b;--surface-2:#1a2923;--border:#26372f;--text:#f0efec;--text-2:#c3c2b7;--muted:#8c978f;--accent:#e6646a;--pos:#4cc38a;--neg:#ff8080;--gold:#e0b84a;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+header{padding:36px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}
+header h1{font-size:2rem}
+header h1 span{color:var(--accent)}
+header p{margin:4px 0 0;color:var(--text-2)}
+a{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.86rem;margin:0 0 4px}
+input[type=text],input[type=password],select{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);min-width:0}
+input:focus,select:focus{outline:2px solid color-mix(in oklab,var(--accent) 60%,transparent);border-color:transparent}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:9px 14px;border-radius:9px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:5px 10px;font-size:.85rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--muted)} .pos{color:var(--pos)} .neg{color:var(--neg)}
+ol li{margin:3px 0;color:var(--text-2)}
+.p-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.p-head input{flex:1;font-weight:600;font-size:1.05rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:6px;text-transform:uppercase}
+.tag.long{background:color-mix(in oklab,var(--pos) 14%,transparent);color:var(--pos)}
+.tag.short{background:color-mix(in oklab,var(--neg) 14%,transparent);color:var(--neg)}
+.pick{display:grid;grid-template-columns:110px 1fr;gap:6px;margin-bottom:4px}
+.pick input{text-transform:uppercase}
+.pick .st{grid-column:1/-1;font-size:.78rem;min-height:1.1em;margin:-2px 0 4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{position:sticky;bottom:0;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 0;margin-top:8px}
+.status{font-size:.9rem;color:var(--text-2)}
+.notice{border:1px solid color-mix(in oklab,var(--gold) 50%,var(--border));background:color-mix(in oklab,var(--gold) 10%,var(--surface));border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:16px}
+.notice.err{border-color:color-mix(in oklab,var(--neg) 50%,var(--border));background:color-mix(in oklab,var(--neg) 8%,var(--surface))}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;word-break:break-all}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Julekuler <span>2026</span> · Admin</h1>
+  <p>Her legger du inn deltakere og porteføljer. Når alt er riktig, låser du dem. Etter låsing kan ingenting endres.</p>
+  <p style="margin-top:8px"><a href="./">← Til dashboardet</a></p>
+</header>
+
+<div id="melding"></div>
+
+<!-- Innlogging -->
+<section id="logginn" class="card hidden">
+  <h2 style="font-size:1.3rem;margin-bottom:6px">Logg inn med GitHub-nøkkel</h2>
+  <p class="mut" style="margin-top:0">Bare den som har skrivetilgang til repoet kan lagre. Nøkkelen lagres bare i denne nettleseren og sendes bare til GitHub.</p>
+  <ol>
+    <li>Åpne <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
+    <li>Navn: <i>Julekuler admin</i>. Utløpsdato: f.eks. 31. desember.</li>
+    <li><b>Repository access:</b> <i>Only select repositories</i> → <code id="reponavn"></code>.</li>
+    <li><b>Permissions → Repository permissions → Contents:</b> <i>Read and write</i>.</li>
+    <li>Trykk <i>Generate token</i>, kopier og lim inn her.</li>
+  </ol>
+  <form id="f-logginn" class="row" style="margin-top:10px">
+    <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:220px" aria-label="GitHub-nøkkel">
+    <label class="row" style="font-weight:500;margin:0"><input type="checkbox" id="husk"> Husk på denne enheten</label>
+    <button class="btn" type="submit">Logg inn</button>
+  </form>
+</section>
+
+<!-- Låst -->
+<section id="laast" class="hidden"></section>
+
+<!-- Redigering -->
+<section id="rediger" class="hidden">
+  <div class="notice">
+    <b>Slik gjør du det:</b> Legg inn deltakerne og skriv tickerne <b>slik de står på børsen</b>, f.eks. <code>EQNR</code> (Oslo), <code>NOVO B</code> (København), <code>VOLV B</code> (Stockholm), <code>SAP</code> (Xetra). Velg riktig børs.
+    Trykk <b>Lagre utkast</b>. Etter 1–2 minutter ser du ✓ og selskapsnavnet ved hver aksje som er funnet.
+    Når alle har ✓, trykker du <b>Lås porteføljene</b>. Det må skje før børsåpning onsdag 2. desember.
+  </div>
+  <div id="spillere"></div>
+  <button class="btn ghost" type="button" id="ny">+ Legg til deltaker</button>
+  <div class="bar">
+    <div class="row" style="justify-content:space-between">
+      <div class="status" id="status" role="status"></div>
+      <div class="row">
+        <button class="btn ghost" type="button" id="lagre">Lagre utkast</button>
+        <button class="btn" type="button" id="laas" disabled>🔒 Lås porteføljene</button>
+      </div>
+    </div>
+  </div>
+  <p class="mut" style="font-size:.84rem">Innlogget med GitHub-nøkkel. <a href="#" id="loggut">Logg ut</a></p>
+</section>
+</div>
+
+<script>
+const D = {"innstillinger":{"navn":"Julekuler 2026","basisdato":"2026-12-01","startdato":"2026-12-02","sluttdato":"2026-12-24","innsats_per_posisjon":10000,"antall_long":5,"antall_short":5,"github_repo":"CKoomen01/julekuler-2026","github_branch":"main"},"laas":{"laast":false,"tid":null,"fingeravtrykk":null,"beregnet":null,"ok":true},"borser":[{"kode":"OSL","navn":"Oslo Børs"},{"kode":"STO","navn":"Nasdaq Stockholm"},{"kode":"CPH","navn":"Nasdaq København"},{"kode":"HEL","navn":"Nasdaq Helsinki"},{"kode":"ICE","navn":"Nasdaq Island"},{"kode":"XETRA","navn":"Xetra (Tyskland)"},{"kode":"FRA","navn":"Börse Frankfurt"},{"kode":"PAR","navn":"Euronext Paris"},{"kode":"AMS","navn":"Euronext Amsterdam"},{"kode":"BRU","navn":"Euronext Brussel"},{"kode":"LIS","navn":"Euronext Lisboa"},{"kode":"DUB","navn":"Euronext Dublin"},{"kode":"MIL","navn":"Borsa Italiana (Milano)"},{"kode":"MAD","navn":"Bolsa de Madrid"},{"kode":"LSE","navn":"London Stock Exchange"},{"kode":"SIX","navn":"SIX Swiss Exchange"},{"kode":"VIE","navn":"Wiener Börse"},{"kode":"WSE","navn":"Warszawa (GPW)"},{"kode":"ATH","navn":"Athen"},{"kode":"PRA","navn":"Praha"},{"kode":"BUD","navn":"Budapest"}],"oppdatert":"2026-11-30T21:04:44+00:00"};
+(function () {
+"use strict";
+const I = D.innstillinger, REPO = I.github_repo, BRANCH = I.github_branch;
+const API = `https://api.github.com/repos/${REPO}`;
+const PICKS = "kilde/data/picks.json", KURS = "kilde/data/kurser.json";
+const NL = I.antall_long, NS = I.antall_short;
+const $ = s => document.querySelector(s);
+const el = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const k in attrs || {}) {
+    if (k === "class") e.className = attrs[k]; else if (k === "text") e.textContent = attrs[k];
+    else if (k === "style") e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]);
+  }
+  for (const c of kids) if (c != null) e.append(c);
+  return e;
+};
+const norm = t => (t || "").trim().toUpperCase().replace(/\s+/g, " ");
+const BORSNAVN = Object.fromEntries(D.borser.map(b => [b.kode, b.navn]));
+
+let token = null, sha = null, modell = null, kurser = D, endret = false, sistLagret = null, poll = null;
+try { token = sessionStorage.getItem("jk_token") || localStorage.getItem("jk_token"); } catch {}
+$("#reponavn").textContent = REPO;
+
+/* ---------- GitHub ---------- */
+async function gh(sti, { metode = "GET", body, raa = false } = {}) {
+  const r = await fetch(API + sti, {
+    method: metode, cache: "no-store",
+    headers: { Authorization: `Bearer ${token}`, Accept: raa ? "application/vnd.github.raw+json" : "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) {
+    let msg = `GitHub svarte ${r.status}`;
+    try { const j = await r.json(); if (j.message) msg += `: ${j.message}`; } catch {}
+    const e = new Error(msg); e.status = r.status; throw e;
+  }
+  return raa ? r.text() : r.json();
+}
+const b64ut = s => { const b = new TextEncoder().encode(s); let x = ""; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
+const b64inn = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+
+async function fingeravtrykk(spillere) {
+  const l = [];
+  for (const s of spillere) { l.push(s.navn.trim()); for (const r of ["long", "short"]) for (const p of s[r] || []) l.push(`${r}:${p.bors}:${norm(p.ticker)}`); }
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(l.join("\n") + "\n"));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function melding(tekst, feil) {
+  const m = $("#melding"); m.textContent = "";
+  if (tekst) m.append(el("div", { class: "notice" + (feil ? " err" : ""), role: "alert", text: tekst }));
+}
+function vis(id) { for (const s of ["logginn", "laast", "rediger"]) $("#" + s).classList.toggle("hidden", s !== id); }
+
+/* ---------- innlogging ---------- */
+$("#f-logginn").addEventListener("submit", async e => {
+  e.preventDefault();
+  token = $("#token").value.trim();
+  if (!token) return;
+  try {
+    const repo = await gh("");
+    if (!repo.permissions || !repo.permissions.push) throw new Error("Nøkkelen har ikke skrivetilgang til repoet.");
+    try { ($("#husk").checked ? localStorage : sessionStorage).setItem("jk_token", token); } catch {}
+    $("#token").value = "";
+    melding("");
+    await last();
+  } catch (err) { token = null; melding("Innlogging feilet: " + err.message, true); }
+});
+$("#loggut").addEventListener("click", e => {
+  e.preventDefault();
+  try { sessionStorage.removeItem("jk_token"); localStorage.removeItem("jk_token"); } catch {}
+  token = null; clearInterval(poll); vis("logginn");
+});
+
+/* ---------- last inn ---------- */
+async function last() {
+  const f = await gh(`/contents/${PICKS}?ref=${BRANCH}`);
+  sha = f.sha;
+  const p = JSON.parse(b64inn(f.content));
+  await hentKurser();
+  if (p.laast) { visLaast(p); return; }
+  modell = { spillere: (p.spillere || []).map(s => ({ navn: s.navn, long: fyll(s.long, NL), short: fyll(s.short, NS) })) };
+  if (!modell.spillere.length) for (let k = 0; k < 3; k++) modell.spillere.push(tomSpiller());
+  endret = false;
+  tegn(); vis("rediger");
+}
+async function hentKurser() {
+  try { kurser = JSON.parse(await gh(`/contents/${KURS}?ref=${BRANCH}`, { raa: true })); } catch {}
+}
+const fyll = (arr, n) => { const a = (arr || []).map(p => ({ ticker: p.ticker || "", bors: p.bors || "OSL", yahoo: p.yahoo || "" })); while (a.length < n) a.push({ ticker: "", bors: "OSL", yahoo: "" }); return a; };
+const tomSpiller = () => ({ navn: "", long: fyll([], NL), short: fyll([], NS) });
+
+/* ---------- redigering ---------- */
+function statusFor(p) {
+  const t = norm(p.ticker); if (!t) return null;
+  const a = (kurser.aksjer || {})[`${p.bors}:${t}`];
+  if (!a) return { cls: "mut", text: "Ikke sjekket ennå. Lagre utkast for å sjekke." };
+  if (a.feil && !Object.keys(a.kurser || {}).length) return { cls: "neg", text: "✗ " + a.feil };
+  return { cls: "pos", text: `✓ ${a.navn} · ${a.valuta}`, ok: true };
+}
+function tegn() {
+  const box = $("#spillere"); box.textContent = "";
+  modell.spillere.forEach((s, i) => {
+    const navn = el("input", { type: "text", value: s.navn, placeholder: `Navn på deltaker ${i + 1}`, "aria-label": "Navn" });
+    navn.addEventListener("input", () => { s.navn = navn.value; merk(); });
+    const fjern = el("button", { class: "btn ghost small", type: "button", text: "Fjern" });
+    fjern.addEventListener("click", () => { if (confirm(`Fjerne ${s.navn || "deltakeren"}?`)) { modell.spillere.splice(i, 1); merk(); tegn(); } });
+    const kol = retning => {
+      const d = el("div", {}, el("label", {}, el("span", { class: "tag " + retning, text: retning }), ` ${retning === "long" ? NL : NS} aksjer`));
+      s[retning].forEach((p, k) => {
+        const inp = el("input", { type: "text", value: p.ticker, placeholder: "Ticker", "aria-label": `${retning} ${k + 1} ticker`, autocomplete: "off", spellcheck: "false" });
+        const sel = el("select", { "aria-label": `${retning} ${k + 1} børs` });
+        D.borser.forEach(b => sel.append(el("option", { value: b.kode, text: b.navn })));
+        sel.value = p.bors;
+        const st = el("div", { class: "st" });
+        const oppd = () => { const x = statusFor(p); st.className = "st " + (x ? x.cls : ""); st.textContent = x ? x.text : ""; };
+        inp.addEventListener("input", () => { p.ticker = inp.value; p.yahoo = ""; merk(); oppd(); });
+        sel.addEventListener("change", () => { p.bors = sel.value; p.yahoo = ""; merk(); oppd(); });
+        oppd();
+        d.append(el("div", { class: "pick" }, inp, sel, st));
+      });
+      return d;
+    };
+    box.append(el("div", { class: "card" }, el("div", { class: "p-head" }, navn, fjern), el("div", { class: "cols" }, kol("long"), kol("short"))));
+  });
+  oppdaterKnapper();
+}
+$("#ny").addEventListener("click", () => { modell.spillere.push(tomSpiller()); merk(); tegn(); });
+function merk() { endret = true; oppdaterKnapper(); }
+
+function sjekk() {
+  const feil = [], navn = new Set();
+  const sp = modell.spillere;
+  if (!sp.length) feil.push("Legg til minst én deltaker.");
+  sp.forEach((s, i) => {
+    const n = s.navn.trim(), hvem = n || `Deltaker ${i + 1}`;
+    if (!n) feil.push(`Deltaker ${i + 1} mangler navn.`);
+    else if (navn.has(n.toLowerCase())) feil.push(`Navnet ${n} er brukt to ganger.`);
+    navn.add(n.toLowerCase());
+    const ids = new Set();
+    for (const r of ["long", "short"]) {
+      const fylt = s[r].filter(p => norm(p.ticker));
+      if (fylt.length !== (r === "long" ? NL : NS)) feil.push(`${hvem} har ${fylt.length} av ${r === "long" ? NL : NS} ${r}-aksjer.`);
+      for (const p of fylt) { const id = p.bors + ":" + norm(p.ticker); if (ids.has(id)) feil.push(`${hvem} har ${norm(p.ticker)} to ganger.`); ids.add(id); }
+    }
+  });
+  return feil;
+}
+function ikkeFunnet() {
+  const ut = [];
+  for (const s of modell.spillere) for (const r of ["long", "short"]) for (const p of s[r]) { if (!norm(p.ticker)) continue; const x = statusFor(p); if (!x || !x.ok) ut.push(norm(p.ticker)); }
+  return ut;
+}
+function oppdaterKnapper() {
+  const feil = sjekk(), mangler = ikkeFunnet();
+  const kanLaase = !endret && !feil.length && !mangler.length && !poll;
+  $("#laas").disabled = !kanLaase;
+  const st = $("#status");
+  if (poll) return;
+  if (endret) st.textContent = "Du har endringer som ikke er lagret.";
+  else if (feil.length) st.textContent = feil[0] + (feil.length > 1 ? ` (+${feil.length - 1} til)` : "");
+  else if (mangler.length) st.textContent = `Ikke bekreftet ennå: ${mangler.slice(0, 4).join(", ")}${mangler.length > 4 ? " …" : ""}`;
+  else st.textContent = "Alt er lagret og alle aksjer er funnet. Klar til å låses.";
+}
+const rens = () => modell.spillere.map(s => ({
+  navn: s.navn.trim(),
+  long: s.long.filter(p => norm(p.ticker)).map(p => ({ ticker: norm(p.ticker), bors: p.bors, ...(p.yahoo ? { yahoo: p.yahoo } : {}) })),
+  short: s.short.filter(p => norm(p.ticker)).map(p => ({ ticker: norm(p.ticker), bors: p.bors, ...(p.yahoo ? { yahoo: p.yahoo } : {}) }))
+})).filter(s => s.navn || s.long.length || s.short.length);
+
+async function skriv(innhold, melding) {
+  const r = await gh(`/contents/${PICKS}`, { metode: "PUT", body: { message: melding, content: b64ut(JSON.stringify(innhold, null, 2) + "\n"), sha, branch: BRANCH } });
+  sha = r.content.sha;
+}
+
+$("#lagre").addEventListener("click", async () => {
+  const b = $("#lagre"); b.disabled = true;
+  try {
+    // Sjekk at ingen har låst i mellomtiden
+    const f = await gh(`/contents/${PICKS}?ref=${BRANCH}`);
+    if (JSON.parse(b64inn(f.content)).laast) { await last(); return; }
+    sha = f.sha;
+    await skriv({ laast: false, laast_tid: null, fingeravtrykk: null, spillere: rens() }, `Admin: lagre utkast (${rens().length} deltakere)`);
+    endret = false; sistLagret = Date.now();
+    venterPaaKurser();
+  } catch (err) { melding("Lagring feilet: " + err.message, true); }
+  finally { b.disabled = false; }
+});
+
+function venterPaaKurser() {
+  clearInterval(poll);
+  const start = Date.now(), st = $("#status");
+  const tikk = async () => {
+    const s = Math.round((Date.now() - start) / 1000);
+    st.textContent = `Lagret ✓ Sjekker tickere og henter kurser … (${s} s, tar vanligvis 1–2 min)`;
+    await hentKurser();
+    const ferdig = kurser.oppdatert && Date.parse(kurser.oppdatert) > sistLagret - 5000;
+    if (ferdig || Date.now() - start > 6 * 60e3) {
+      clearInterval(poll); poll = null; tegn();
+      if (!ferdig) melding("Sjekken tok lengre tid enn vanlig. Last siden på nytt om litt.", true);
+    }
+  };
+  poll = setInterval(tikk, 15000); tikk();
+  oppdaterKnapper();
+}
+
+$("#laas").addEventListener("click", async () => {
+  const sp = rens();
+  const oppsummering = sp.map(s => `${s.navn}: long ${s.long.map(p => p.ticker).join(", ")} | short ${s.short.map(p => p.ticker).join(", ")}`).join("\n");
+  if (!confirm(`Låse porteføljene for ${sp.length} deltakere?\n\n${oppsummering}\n\nDette kan IKKE angres.`)) return;
+  const b = $("#laas"); b.disabled = true;
+  try {
+    const f = await gh(`/contents/${PICKS}?ref=${BRANCH}`); sha = f.sha;
+    const innhold = { laast: true, laast_tid: new Date().toISOString(), fingeravtrykk: await fingeravtrykk(sp), spillere: sp };
+    await skriv(innhold, `Admin: lås porteføljene (${sp.length} deltakere)`);
+    visLaast(innhold);
+  } catch (err) { melding("Låsing feilet: " + err.message, true); b.disabled = false; }
+});
+
+/* ---------- låst visning ---------- */
+async function visLaast(p) {
+  const box = $("#laast"); box.textContent = "";
+  const fp = await fingeravtrykk(p.spillere || []);
+  const ok = fp === p.fingeravtrykk;
+  const tid = new Date(p.laast_tid).toLocaleString("nb-NO", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Oslo" });
+  box.append(el("div", { class: "card" },
+    el("h2", { style: "font-size:1.3rem", text: "🔒 Porteføljene er låst" }),
+    el("p", { text: `Låst ${tid}. Ingen endringer er mulig herfra.` }),
+    el("p", { class: ok ? "pos" : "neg", text: ok ? "Fingeravtrykket stemmer. Ingenting er endret etter låsing." : "Fingeravtrykket stemmer IKKE. Filen er endret etter låsing." }),
+    el("p", { class: "mut", style: "font-size:.84rem" }, "Fingeravtrykk (SHA-256): ", el("code", { text: p.fingeravtrykk || "–" }))));
+  const t = el("table");
+  t.append(el("thead", {}, el("tr", {}, el("th", { text: "Deltaker" }), el("th", { text: "Long" }), el("th", { text: "Short" }))));
+  const tb = el("tbody");
+  for (const s of p.spillere) tb.append(el("tr", {}, el("td", { text: s.navn, style: "font-weight:600" }),
+    el("td", { text: s.long.map(x => `${x.ticker} (${x.bors})`).join(", ") }), el("td", { text: s.short.map(x => `${x.ticker} (${x.bors})`).join(", ") })));
+  t.append(tb);
+  box.append(el("div", { class: "card", style: "overflow-x:auto" }, t));
+  vis("laast");
+}
+
+/* ---------- start ---------- */
+(async () => {
+  if (D.laas && D.laas.laast && !token) {
+    melding("Porteføljene er låst. Logg inn bare hvis du vil se detaljene.");
+  }
+  if (!token) { vis("logginn"); return; }
+  try { await last(); } catch (err) { melding("Kunne ikke hente data: " + err.message, true); vis("logginn"); }
+})();
+addEventListener("beforeunload", e => { if (endret) { e.preventDefault(); e.returnValue = ""; } });
+})();
+</script>
+</body>
+</html>
