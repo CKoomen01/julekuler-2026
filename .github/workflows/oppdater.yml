@@ -1,0 +1,65 @@
+name: Oppdater kurser
+
+on:
+  schedule:
+    # Hver time i europeisk børstid (UTC) på hverdager, pluss etter børsslutt
+    - cron: "15 8-16 * * 1-5"
+    - cron: "45 16 * * 1-5"
+    - cron: "30 19 * * 1-5"
+  push:
+    branches: [main]
+    paths:
+      - "kilde/**"
+      - ".github/workflows/oppdater.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: oppdater
+  cancel-in-progress: false
+
+jobs:
+  oppdater:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Hent kurser og bygg dashboard
+        run: python kilde/scripts/oppdater.py
+
+      - name: Lagre oppdaterte data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add julekuler-2026.html kilde/data/kurser.json
+          if git diff --cached --quiet; then
+            echo "Ingen endringer"
+          else
+            git commit -m "Oppdater kurser $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Lag nettsted
+        run: |
+          mkdir -p _site
+          cp julekuler-2026.html _site/index.html
+          cp julekuler-2026.html _site/julekuler-2026.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

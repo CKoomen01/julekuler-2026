@@ -1,0 +1,11 @@
+{
+  "navn": "Julekuler 2026",
+  "basisdato": "2026-12-01",
+  "startdato": "2026-12-02",
+  "sluttdato": "2026-12-24",
+  "innsats_per_posisjon": 10000,
+  "antall_long": 5,
+  "antall_short": 5,
+  "github_repo": "CKoomen01/julekuler-2026",
+  "github_branch": "main"
+}
