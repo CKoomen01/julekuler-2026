@@ -2,277 +2,349 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Julekuler 2026</title>
-<meta name="description" content="Aksjekonkurranse: 5 long og 5 short i europeiske aksjer, 2.–24. desember 2026.">
+<meta name="description" content="Julekuler 2026 – aksjekonkurranse med 5 long og 5 short i europeiske aksjer, 2.–24. desember.">
+<meta name="theme-color" content="#04060c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='2' width='6' height='5' rx='1' fill='%23c9a227'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23b3262d'/%3E%3Ccircle cx='12' cy='15' r='3' fill='%23fff' opacity='.5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='2' width='6' height='5' rx='1' fill='%23ffd36b'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23ff5c7a'/%3E%3Ccircle cx='12' cy='15' r='3' fill='%23fff' opacity='.6'/%3E%3C/svg%3E">
 <style>
 :root{
-  color-scheme:light;
-  --bg:#f6f3ec; --surface:#fdfcf9; --surface-2:#f1ede4; --border:#e3ddd0; --grid:#ebe6db;
-  --text:#14110f; --text-2:#4f4c47; --muted:#7a766e;
-  --accent:#a8232b; --accent-soft:#f6e3e2; --pine:#1d5a3a; --gold:#b98d1c;
-  --pos:#14744a; --neg:#bf2c2c;
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
-  --shadow:0 1px 2px rgba(40,30,20,.06),0 4px 16px rgba(40,30,20,.05);
-  --radius:14px;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#0d1613; --surface:#14201b; --surface-2:#1a2923; --border:#26372f; --grid:#21302a;
-    --text:#f0efec; --text-2:#c3c2b7; --muted:#8c978f;
-    --accent:#e6646a; --accent-soft:#3a1c1e; --pine:#6cc493; --gold:#e0b84a;
-    --pos:#4cc38a; --neg:#ff8080;
-    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
-  }
-}
-:root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0d1613; --surface:#14201b; --surface-2:#1a2923; --border:#26372f; --grid:#21302a;
-  --text:#f0efec; --text-2:#c3c2b7; --muted:#8c978f;
-  --accent:#e6646a; --accent-soft:#3a1c1e; --pine:#6cc493; --gold:#e0b84a;
-  --pos:#4cc38a; --neg:#ff8080;
+  --bg:#04060c; --surface:#0c1426;
+  --glass:rgba(255,255,255,.045); --glass-b:rgba(255,255,255,.1);
+  --text:#eef2fb; --text-2:#b9c2d9; --muted:#7f8aa8; --grid:rgba(255,255,255,.07); --border:rgba(255,255,255,.1);
+  --pos:#3ee69a; --neg:#ff5c7a; --gold:#ffd36b; --ice:#9fe7ff; --accent:#ff5c7a;
   --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  --r:20px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--accent)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em;margin:0}
-h2{font-size:1.45rem}
-h3{font-size:1.1rem}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ice)}
+h1,h2,h3{margin:0}
 .num{font-variant-numeric:tabular-nums}
 .pos{color:var(--pos)} .neg{color:var(--neg)} .mut{color:var(--muted)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 
-/* Header */
-header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:
-  radial-gradient(1200px 300px at 50% -120px,color-mix(in oklab,var(--accent) 14%,transparent),transparent 70%),var(--bg)}
-.garland{position:absolute;inset:0 0 auto 0;height:40px;pointer-events:none}
-.hero-inner{padding:44px 16px 8px;max-width:1120px;margin:0 auto;text-align:center}
-.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin:6px 0 6px}
-.hero h1 span{color:var(--accent)}
-.sub{color:var(--text-2);margin:0 auto;max-width:620px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);padding:5px 11px;border-radius:999px;font-size:.84rem;color:var(--text-2)}
+/* ---------- bakgrunn ---------- */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(1200px 800px at 85% -10%,#0f2350 0,transparent 60%),
+  radial-gradient(900px 700px at -5% 105%,#2b0d2f 0,transparent 60%),var(--bg)}
+.bg i{position:absolute;width:80vmax;height:80vmax;border-radius:50%;opacity:.3;will-change:transform;animation:drift 28s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:radial-gradient(circle,rgba(23,227,161,.55),transparent 62%);left:-30vmax;top:5vh}
+.bg i:nth-child(2){background:radial-gradient(circle,rgba(107,76,255,.6),transparent 62%);right:-32vmax;top:-25vh;animation-duration:34s}
+.bg i:nth-child(3){background:radial-gradient(circle,rgba(255,61,127,.45),transparent 62%);left:25vw;bottom:-50vmax;opacity:.22;animation-duration:40s}
+@keyframes drift{to{transform:translate(9vmax,-7vmax) scale(1.18)}}
+#sno{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate;padding:80px 0 40px}
+.himmel{position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 42%,#cfe8ff,transparent),
+  radial-gradient(1.2px 1.2px at 47% 12%,#fff,transparent),radial-gradient(1px 1px at 66% 30%,#fff,transparent),
+  radial-gradient(1.6px 1.6px at 82% 16%,#fff7d6,transparent),radial-gradient(1px 1px at 91% 48%,#fff,transparent),
+  radial-gradient(1px 1px at 5% 58%,#fff,transparent),radial-gradient(1.3px 1.3px at 58% 52%,#d8f3ff,transparent);
+  background-size:420px 420px;animation:blink 6s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.55}}
+.nordlys{position:absolute;inset:-20% -10% auto;height:75%;z-index:-3;background:
+  radial-gradient(60% 45% at 30% 40%,rgba(46,255,170,.35),transparent 70%),
+  radial-gradient(45% 40% at 70% 30%,rgba(140,90,255,.35),transparent 70%),
+  radial-gradient(40% 35% at 55% 55%,rgba(255,70,150,.18),transparent 70%);
+  will-change:transform;animation:nordlys 18s ease-in-out infinite alternate}
+@keyframes nordlys{0%{transform:skewX(-8deg) translateX(-4%)}100%{transform:skewX(8deg) translateX(4%) scaleY(1.15)}}
+.hero-bg{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;z-index:-2;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,6,12,.55) 0%,rgba(4,6,12,.1) 35%,rgba(4,6,12,.55) 70%,var(--bg) 100%)}
+.slede{position:absolute;top:7%;left:0;width:min(44vw,560px);mix-blend-mode:screen;opacity:0;pointer-events:none;z-index:-1;animation:fly 26s linear 1.5s infinite}
+@keyframes fly{0%{transform:translate(-50vw,40px) rotate(-3deg);opacity:0}6%{opacity:1}50%{transform:translate(45vw,-10px) rotate(-6deg)}88%{opacity:1}100%{transform:translate(125vw,-70px) rotate(-9deg);opacity:0}}
+.hero-inner{max-width:1500px;width:100%;margin:0 auto;padding:0 24px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 .78rem "Space Grotesk";letter-spacing:.22em;text-transform:uppercase;color:var(--ice);padding:7px 14px;border-radius:999px;background:rgba(10,20,40,.5);border:1px solid var(--glass-b);backdrop-filter:blur(8px)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 0 rgba(62,230,154,.7);animation:puls 1.8s infinite}
+@keyframes puls{70%{box-shadow:0 0 0 10px rgba(62,230,154,0)}100%{box-shadow:0 0 0 0 rgba(62,230,154,0)}}
+.tittel{font:900 clamp(3.1rem,11.5vw,9.5rem)/.9 Unbounded,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:22px 0 10px;
+  background:linear-gradient(100deg,#fff 0%,#e3f7ff 30%,#ffd36b 46%,#fff 60%,#c4efff 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:glans 8s ease-in-out infinite;filter:drop-shadow(0 8px 40px rgba(120,200,255,.25))}
+.tittel span{display:block;background:linear-gradient(90deg,var(--pos),var(--gold) 50%,var(--neg));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(255,211,107,.35))}
+@keyframes glans{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.sub{color:var(--text-2);font-size:clamp(1rem,1.6vw,1.15rem);max-width:720px;margin:0 auto}
+.ned{display:flex;justify-content:center;gap:10px;margin:26px 0 14px;flex-wrap:wrap}
+.ned div{min-width:78px;padding:10px 8px 8px;border-radius:16px;background:rgba(12,20,40,.55);border:1px solid var(--glass-b);}
+.ned b{display:block;font:700 clamp(1.6rem,3.6vw,2.3rem)/1 "Space Grotesk";font-variant-numeric:tabular-nums}
+.ned small{display:block;margin-top:4px;font:600 .66rem "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.84rem;color:var(--text-2);background:rgba(12,20,40,.55);border:1px solid var(--glass-b);text-decoration:none}
 .chip b{color:var(--text);font-weight:600}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--pine)}
-.dot.stale{background:var(--gold)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 10px var(--pos)}
+.dot.gul{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.podium{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,4vw,48px);flex-wrap:wrap;margin-top:28px;min-height:110px}
+.pk{display:flex;flex-direction:column;align-items:center;width:124px;text-decoration:none;color:inherit;cursor:pointer}
+.pk svg{display:block;overflow:visible;transform-origin:50% 0;animation:sving 3.6s ease-in-out infinite alternate}
+.pk:nth-child(2) svg{animation-delay:-1.2s}.pk:nth-child(3) svg{animation-delay:-2.1s}
+.pk .bn{font:600 .95rem "Space Grotesk";margin-top:6px;max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk .bv{font:700 1.15rem "Space Grotesk"}
+.pk .bp{font-size:.8rem;color:var(--muted)}
+.tom{color:var(--text-2);padding:12px;background:rgba(12,20,40,.5);border:1px solid var(--glass-b);border-radius:14px;backdrop-filter:blur(8px)}
+.pil{display:inline-grid;place-items:center;width:44px;height:44px;margin:26px auto 0;border-radius:50%;border:1px solid var(--glass-b);background:rgba(12,20,40,.5);color:var(--text);text-decoration:none;animation:hopp 2.2s ease-in-out infinite}
+@keyframes hopp{50%{transform:translateY(8px)}}
 
-/* Baubles */
-.baubles{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,3vw,36px);flex-wrap:wrap;padding:8px 0 26px;min-height:120px}
-.bauble{display:flex;flex-direction:column;align-items:center;text-align:center;width:118px;text-decoration:none;color:inherit}
-.bauble svg{display:block;overflow:visible}
-.bauble .bn{font-weight:600;margin-top:4px;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bauble .bv{font-weight:700;font-size:1.02rem}
-.bauble .bp{font-size:.8rem;color:var(--muted)}
-.bauble:hover svg{transform:rotate(-4deg)}
-.bauble svg{transition:transform .3s ease;transform-origin:50% 0}
-@media (prefers-reduced-motion:reduce){.bauble svg{transition:none}}
-.empty{color:var(--text-2);text-align:center;padding:12px}
+/* ---------- ticker-stripe ---------- */
+.tape{position:relative;z-index:3;overflow:hidden;white-space:nowrap;border-block:1px solid var(--glass-b);background:rgba(6,10,22,.75);backdrop-filter:blur(12px);font-family:"Space Grotesk"}
+.tape-spor{display:inline-flex;animation:tape var(--dur,45s) linear infinite}
+.tape:hover .tape-spor{animation-play-state:paused}
+.tape-del{display:inline-flex;gap:34px;padding:11px 34px 11px 0}
+.tape-del span{display:inline-flex;gap:8px;align-items:baseline}
+.tape-del b{font-weight:700;letter-spacing:.02em}
+@keyframes tape{to{transform:translateX(-50%)}}
 
-/* Nav */
-nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.tabs a{flex:none;padding:12px 12px;color:var(--text-2);text-decoration:none;font-weight:500;font-size:.92rem;border-bottom:2px solid transparent}
-nav.tabs a:hover{color:var(--text)}
-nav.tabs a.on{color:var(--text);border-color:var(--accent)}
+/* ---------- app ---------- */
+.app{position:relative;z-index:2;display:grid;grid-template-columns:minmax(300px,31vw) minmax(0,1fr);gap:32px;max-width:1520px;margin:0 auto;padding:28px 24px 40px;min-height:100vh}
+.tre-kol{position:relative;min-width:0}
+.tre-sticky{position:sticky;top:12px;height:calc(100vh - 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.tre{position:relative;--vekst:.18}
+.tre-lag{position:absolute;inset:0;clip-path:inset(0 0 calc((1 - var(--vekst)) * 100%) 0);transition:clip-path .3s ease-out}
+.tre-lag img,.tre-lag svg{position:absolute;inset:0;width:100%;height:100%}
+.tre-lag img{object-fit:cover;mix-blend-mode:screen}
+.front{position:absolute;left:10%;right:10%;height:2px;top:calc(var(--vekst) * 100%);background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 22px 5px rgba(255,211,107,.45);transition:top .3s ease-out,opacity .4s;pointer-events:none}
+.stjerne{position:absolute;left:50%;transform:translate(-50%,-55%);border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 0 14px rgba(255,211,107,.9)) drop-shadow(0 0 40px rgba(255,211,107,.5));animation:stjerne 2.6s ease-in-out infinite}
+@keyframes stjerne{50%{filter:drop-shadow(0 0 22px rgba(255,230,150,1)) drop-shadow(0 0 70px rgba(255,211,107,.7))}}
+.leder-merke{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 .78rem "Space Grotesk";padding:4px 10px;border-radius:999px;background:rgba(12,20,40,.75);border:1px solid rgba(255,211,107,.45);color:var(--gold);pointer-events:none}
+.kule{position:absolute;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;opacity:0;scale:.15;transition:opacity .45s,scale .6s cubic-bezier(.34,1.56,.64,1)}
+.kule.synlig{opacity:var(--o,1);scale:1}
+.kule .sv{display:block;transform-origin:50% 0;animation:sving var(--t,4s) ease-in-out var(--d,0s) infinite alternate}
+@keyframes sving{from{rotate:-5deg}to{rotate:5deg}}
+.kule .snor{display:block;width:1px;height:calc(var(--s) * .45);margin:0 auto;background:linear-gradient(rgba(255,211,107,.15),var(--gold))}
+.kule .hette{display:block;width:calc(var(--s) * .3);height:calc(var(--s) * .16);margin:0 auto;border-radius:2px;background:linear-gradient(#fff0bf,#a87c16)}
+.kule .ball{display:block;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.3) 12%,transparent 30%),radial-gradient(circle at 50% 55%,var(--c1),var(--c2) 62%,var(--c3));
+  box-shadow:0 0 calc(var(--s) * .8) var(--glow),inset -3px -4px 8px rgba(0,0,0,.45);transition:filter .2s,transform .2s}
+.kule.g{--c1:#8dffcb;--c2:#12b968;--c3:#04502b;--glow:rgba(62,230,154,.6)}
+.kule.r{--c1:#ffa3b2;--c2:#e1264a;--c3:#5e0818;--glow:rgba(255,92,122,.6)}
+.kule.n{--c1:#fff0bf;--c2:#d6a52c;--c3:#6b4a07;--glow:rgba(255,211,107,.45)}
+.kule:hover .ball,.kule:focus-visible .ball{filter:brightness(1.3);transform:scale(1.15)}
+.kule-tip{position:absolute;z-index:5;pointer-events:none;min-width:170px;padding:9px 11px;border-radius:12px;background:rgba(8,14,28,.92);border:1px solid var(--glass-b);box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:.82rem;opacity:0;transition:opacity .15s}
+.kule-tip b{font:700 .95rem "Space Grotesk"}
+.tre-info{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.8rem;color:var(--text-2);padding:7px 14px;border-radius:999px;background:rgba(12,20,40,.6);border:1px solid var(--glass-b)}
+.tre-info i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.hint{font:600 .78rem "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--gold);transition:opacity .4s}
+.gnist{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);pointer-events:none;animation:gnist .9s ease-out forwards}
+@keyframes gnist{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 
-section{padding:34px 0 8px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.sec-head p{margin:2px 0 0;color:var(--text-2);font-size:.92rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+/* ---------- faner ---------- */
+main{min-width:0}
+.tabs{position:sticky;top:12px;z-index:30;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(10,16,32,.78);backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--glass-b);box-shadow:0 12px 40px rgba(0,0,0,.4);overflow-x:auto;scrollbar-width:none;margin-bottom:26px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;z-index:1;flex:none;border:0;background:none;color:var(--text-2);font:600 .92rem "Space Grotesk";padding:10px 17px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .25s}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"]{color:#061020}
+.tabs .ind{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ice),var(--gold));box-shadow:0 0 26px rgba(159,231,255,.45);transition:left .4s cubic-bezier(.5,1.4,.4,1),width .4s cubic-bezier(.5,1.4,.4,1)}
+.panel{animation:innH .5s cubic-bezier(.2,.8,.2,1)}
+.panel.fra-v{animation-name:innV}
+@keyframes innH{from{opacity:0;transform:translateX(56px)}}
+@keyframes innV{from{opacity:0;transform:translateX(-56px)}}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 0 20px}
+.ph-nr{font:600 .76rem "Space Grotesk";letter-spacing:.2em;color:var(--ice);text-transform:uppercase}
+.panel-head h2{font:800 clamp(1.8rem,3.6vw,2.8rem)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;margin-top:8px}
+.panel-head p{margin:10px 0 0;color:var(--text-2);max-width:62ch}
+.panel-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.panel-nav button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--glass-b);background:rgba(12,20,40,.55);padding:10px 16px;border-radius:999px;cursor:pointer;font:600 .9rem "Space Grotesk";color:var(--text-2);transition:all .2s}
+.panel-nav button:hover{color:var(--text);border-color:var(--ice);box-shadow:0 0 20px rgba(159,231,255,.2)}
+.panel-nav button[hidden]{visibility:hidden;display:inline-flex}
+
+/* ---------- glass-kort ---------- */
+.glass{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(22,32,58,.82),rgba(12,18,36,.78));border:1px solid var(--glass-b);border-radius:var(--r);box-shadow:0 24px 70px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgba(159,231,255,.09),transparent 40%)}
 .pad{padding:18px}
-.notice{border:1px solid color-mix(in oklab,var(--gold) 50%,var(--border));background:color-mix(in oklab,var(--gold) 10%,var(--surface));border-radius:12px;padding:12px 14px;margin:18px 0 0;font-size:.9rem}
-.notice ul{margin:6px 0 0;padding-left:18px}
-.notice.info{border-color:var(--border);background:var(--surface)}
+.stack>*+*{margin-top:16px}
+.varsel{padding:12px 16px;border-radius:14px;margin-bottom:16px;font-size:.9rem;background:rgba(255,211,107,.08);border:1px solid rgba(255,211,107,.35)}
+.varsel.feil{background:rgba(255,92,122,.1);border-color:rgba(255,92,122,.5)}
+.varsel ul{margin:6px 0 0;padding-left:18px}
 
-/* Tables */
+/* ---------- tabeller ---------- */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{padding:9px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid)}
-th{font-weight:600;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;background:var(--surface)}
+th,td{padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid)}
+th{font:600 .7rem "Space Grotesk";color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 th:first-child,td:first-child,.l{text-align:left}
-tbody tr:hover{background:var(--surface-2)}
-tfoot td{font-weight:700;border-bottom:none;border-top:1px solid var(--border)}
-.rank{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface-2);font-weight:700;font-size:.8rem;margin-right:8px}
-.rank.r1{background:var(--gold);color:#1b1404}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(159,231,255,.05)}
+tbody tr:last-child td{border-bottom:none}
+tfoot td{font-weight:700;border-top:1px solid var(--glass-b);border-bottom:none}
+.rank{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);font:700 .8rem "Space Grotesk";margin-right:10px}
+.rank.r1{background:linear-gradient(135deg,#fff0bf,#d6a52c);color:#1b1404;box-shadow:0 0 16px rgba(255,211,107,.6)}
 .who{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset -2px -2px 0 rgba(0,0,0,.15)}
-.tk{font-weight:600}
-.nm{display:block;color:var(--muted);font-size:.78rem;max-width:220px;overflow:hidden;text-overflow:ellipsis}
-.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:6px;text-transform:uppercase}
-.tag.long{background:color-mix(in oklab,var(--pos) 14%,transparent);color:var(--pos)}
-.tag.short{background:color-mix(in oklab,var(--neg) 14%,transparent);color:var(--neg)}
-.err{color:var(--neg);font-size:.78rem;display:block;white-space:normal;max-width:260px}
+.sw{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.tk{font:700 .95rem "Space Grotesk";letter-spacing:.02em}
+.nm{display:block;color:var(--muted);font-size:.76rem;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.err{color:var(--neg);font-size:.76rem;display:block;white-space:normal;max-width:260px}
+.tag{display:inline-block;font:700 .64rem "Space Grotesk";letter-spacing:.1em;padding:3px 7px;border-radius:6px;text-transform:uppercase;vertical-align:1px}
+.tag.long{background:rgba(62,230,154,.14);color:var(--pos)}
+.tag.short{background:rgba(255,92,122,.14);color:var(--neg)}
+.bar{position:relative;width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.06);display:inline-block;vertical-align:middle}
+.bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.bar i.p{left:50%;background:linear-gradient(90deg,rgba(62,230,154,.4),var(--pos));box-shadow:0 0 10px rgba(62,230,154,.5)}
+.bar i.n{right:50%;background:linear-gradient(270deg,rgba(255,92,122,.4),var(--neg));box-shadow:0 0 10px rgba(255,92,122,.5)}
 
-/* Segmented */
-.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:3px}
-.seg button{border:0;background:transparent;color:var(--text-2);font:inherit;font-size:.88rem;font-weight:500;padding:6px 12px;border-radius:7px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+/* ---------- nissen ---------- */
+.nisse{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center;padding:16px}
+.nisse-bilde{width:190px;height:190px;border-radius:16px;object-fit:cover;box-shadow:0 0 0 1px var(--glass-b),0 18px 40px rgba(0,0,0,.4)}
+.nisse-fb{display:grid;place-items:center;font-size:90px;background:radial-gradient(circle at 30% 30%,#ff7a8f,#6d0a1c)}
+.boble{position:relative;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--glass-b)}
+.boble::before{content:"";position:absolute;left:-9px;top:34px;width:16px;height:16px;background:#1a2540;border-left:1px solid var(--glass-b);border-bottom:1px solid var(--glass-b);transform:rotate(45deg)}
+.boble h3{font:700 .8rem "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.boble p{margin:0 0 6px;opacity:0;transform:translateY(6px);animation:linje .5s ease-out forwards}
+@keyframes linje{to{opacity:1;transform:none}}
+@media (max-width:640px){.nisse{grid-template-columns:1fr}.nisse-bilde{width:100%;height:220px}.boble::before{display:none}}
 
-/* Chart */
-.chart-card{padding:14px 10px 8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 8px 8px;font-size:.86rem;color:var(--text-2)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{display:inline-block;width:16px;height:2px;border-radius:2px}
-#chart{position:relative;width:100%}
-#chart svg{display:block;width:100%;touch-action:pan-y}
-#chart .ov{outline:none}
-#chart .ov:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:10px;padding:8px 10px;font-size:.82rem;min-width:170px;opacity:0;transition:opacity .1s;z-index:5}
-.tip .td{color:var(--muted);font-weight:600;margin-bottom:4px}
-.tip .tr{display:flex;align-items:center;gap:8px;line-height:1.7}
-.tip .tr i{width:12px;height:2px;border-radius:2px;flex:none}
-.tip .tr b{font-variant-numeric:tabular-nums;min-width:78px;text-align:right}
-.tip .tr span{color:var(--text-2)}
-.chart-empty{padding:60px 16px;text-align:center;color:var(--text-2)}
-
-/* Portfolios */
-.pick-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.pick-tabs button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-weight:500;padding:7px 12px;border-radius:999px;cursor:pointer}
-.pick-tabs button[aria-pressed="true"]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
-.pf-head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;padding:16px 18px;border-bottom:1px solid var(--border)}
-.pf-head h3{font-size:1.4rem;display:flex;align-items:center;gap:10px}
-.kpi{display:flex;flex-direction:column}
-.kpi small{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-.kpi b{font-size:1.15rem;font-variant-numeric:tabular-nums}
-.pf-body{padding:6px 8px 12px}
-.pf-body h4{margin:14px 10px 4px;font-size:.84rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-2);display:flex;gap:8px;align-items:center}
-.spark{display:block}
-
-/* Form */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}}
-label{display:block;font-weight:600;font-size:.86rem;margin:0 0 4px}
-input[type=text]{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text)}
-input[type=text]:focus{outline:2px solid color-mix(in oklab,var(--accent) 60%,transparent);border-color:transparent}
-.tick-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.tick-row input{text-transform:uppercase;max-width:170px}
-.tick-row .hint{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:9px 14px;border-radius:9px;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-textarea{width:100%;min-height:200px;font:13px/1.5 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text)}
-.steps{margin:0;padding-left:20px;color:var(--text-2)}
-.steps li{margin:4px 0}
-.suffix{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px;font-size:.84rem;color:var(--text-2);margin-top:8px}
-.suffix code{font-weight:700;color:var(--text)}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
-.rules p,.rules li{color:var(--text-2)}
-footer{padding:36px 0 48px;color:var(--muted);font-size:.84rem;text-align:center}
-footer a{color:var(--muted)}
-.notice.err{border-color:color-mix(in oklab,var(--neg) 55%,var(--border));background:color-mix(in oklab,var(--neg) 9%,var(--surface))}
-.dot.laast{background:var(--pine)} .dot.apen{background:var(--gold)}
-.smaa{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.mini{padding:12px 10px 6px;cursor:pointer;transition:border-color .15s}
-.mini:hover,.mini:focus-visible{border-color:var(--text-2);outline:none}
-.mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 6px 4px}
-.mini-head .who{font-size:.95rem}
-.mini-head b{font-variant-numeric:tabular-nums}
-.mini-sub{padding:0 6px;font-size:.78rem;color:var(--muted);display:flex;gap:12px}
+/* ---------- graf ---------- */
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--glass-b)}
+.seg button{border:0;background:transparent;color:var(--text-2);font:600 .86rem "Space Grotesk";padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:var(--text);box-shadow:0 0 16px rgba(159,231,255,.2)}
+.chart-card{padding:16px 10px 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 10px 10px;font-size:.86rem;color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:18px;height:2px;border-radius:2px}
 .lin{position:relative;width:100%}
 .lin svg{display:block;width:100%;touch-action:pan-y}
 .lin .ov{outline:none}
-.lin .ov:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.pf-chart{padding:8px 8px 4px;border-bottom:1px solid var(--border)}
-.fp{font-family:ui-monospace,Consolas,monospace;font-size:.82em;word-break:break-all}
-@media (max-width:560px){
-  th,td{padding:8px 7px}
-  .bauble{width:92px}
-  .hero-inner{padding-top:36px}
+.lin .ov:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
+.lin path.data{filter:drop-shadow(0 0 6px var(--glod))}
+.tip{position:absolute;pointer-events:none;background:rgba(8,14,28,.94);border:1px solid var(--glass-b);box-shadow:0 14px 40px rgba(0,0,0,.5);border-radius:12px;padding:9px 11px;font-size:.82rem;min-width:176px;opacity:0;transition:opacity .1s;z-index:5}
+.tip .td{color:var(--muted);font-weight:600;margin-bottom:4px}
+.tip .tr{display:flex;align-items:center;gap:8px;line-height:1.75}
+.tip .tr i{width:12px;height:2px;border-radius:2px;flex:none}
+.tip .tr b{font-variant-numeric:tabular-nums;min-width:80px;text-align:right}
+.tip .tr span{color:var(--text-2)}
+.chart-empty{padding:70px 16px;text-align:center;color:var(--text-2)}
+
+/* ---------- hver deltaker ---------- */
+.smaa{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.mini{padding:14px 10px 6px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.mini:hover,.mini:focus-visible{transform:translateY(-4px);border-color:rgba(159,231,255,.4);box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 30px rgba(159,231,255,.12);outline:none}
+.mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 8px 4px}
+.mini-head b{font:700 1.05rem "Space Grotesk"}
+.mini-sub{padding:0 8px;font-size:.78rem;color:var(--muted);display:flex;gap:14px}
+
+/* ---------- porteføljer ---------- */
+.piller{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.piller button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--glass-b);background:rgba(12,20,40,.55);font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.piller button[aria-pressed="true"]{border-color:var(--ice);box-shadow:0 0 0 1px var(--ice),0 0 22px rgba(159,231,255,.25)}
+.kpier{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding:16px}
+.kpi{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b)}
+.kpi small{display:block;font:600 .66rem "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kpi b{font:700 1.35rem "Space Grotesk";font-variant-numeric:tabular-nums}
+.pf-navn{display:flex;align-items:center;gap:12px;padding:18px 18px 0;font:800 1.5rem Unbounded,sans-serif;letter-spacing:-.02em}
+.pf-del{padding:4px 8px 12px}
+.pf-del h4{margin:16px 10px 4px;font:700 .76rem "Space Grotesk";text-transform:uppercase;letter-spacing:.12em;color:var(--text-2);display:flex;gap:8px;align-items:center}
+.spark{display:block}
+
+/* ---------- aksjer ---------- */
+.fliser{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.flis{padding:12px 13px;border-radius:16px;border:1px solid var(--glass-b);background:var(--fb,rgba(255,255,255,.04));transition:transform .2s}
+.flis:hover{transform:translateY(-3px) scale(1.02)}
+.flis .tk{font-size:1.05rem}
+.flis .nm{max-width:100%;white-space:nowrap}
+.flis .pr{font:700 1.2rem "Space Grotesk";margin-top:6px}
+.flis .eiere{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.flis .eiere span{font-size:.68rem;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.25);color:var(--text-2)}
+
+/* ---------- slutt ---------- */
+.slutt{position:relative;z-index:2;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;margin-top:30px}
+.slutt-bg{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;z-index:-2;will-change:transform}
+.slutt-fb{position:absolute;inset:0;z-index:-3;background:radial-gradient(80% 60% at 70% 30%,rgba(46,255,170,.18),transparent 70%),radial-gradient(60% 50% at 20% 20%,rgba(140,90,255,.2),transparent 70%),linear-gradient(180deg,var(--bg),#0b1b2e 70%,#dbe9f5 140%)}
+.slutt::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(4,6,12,.25) 35%,rgba(4,6,12,.25) 60%,rgba(4,6,12,.92) 100%)}
+.slutt-inner{max-width:1520px;width:100%;margin:0 auto;padding:0 24px 40px}
+.slutt h2{font:900 clamp(2.6rem,8vw,6.5rem)/.95 Unbounded,sans-serif;letter-spacing:-.04em;text-transform:uppercase;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
+.slutt p{color:var(--text-2);max-width:760px}
+.fp{font-family:ui-monospace,Consolas,monospace;font-size:.82em;word-break:break-all;color:var(--text-2)}
+.bunn{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;color:var(--muted);margin-top:18px}
+.bunn a{color:var(--muted)}
+
+@media (max-width:1000px){
+  .app{grid-template-columns:minmax(0,1fr);padding:16px 16px 40px;gap:20px}
+  .tre-sticky{position:relative;top:0;height:88vh}
+  .hero-inner{padding:0 16px}
+  .slutt-inner{padding:0 16px 32px}
 }
+@media (max-width:560px){
+  th,td{padding:9px 8px}
+  .pk{width:96px}
+  .tabs{top:8px}
+  .tabs button{padding:9px 13px;font-size:.86rem}
+  .slede{width:70vw}
+}
+html.rolig *,html.rolig *::before,html.rolig *::after{animation-duration:.001s!important;animation-iteration-count:1!important}
+html.rolig .slede,html.rolig #sno{display:none}
+.fx{position:absolute;right:16px;top:16px;z-index:70;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--glass-b);background:rgba(10,16,32,.8);backdrop-filter:blur(12px);font:600 .82rem "Space Grotesk";color:var(--text-2);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fx:hover{color:var(--text);border-color:var(--ice)}
 </style>
 </head>
 <body>
-<header class="hero">
-  <svg class="garland" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 4 Q150 34 300 6 T600 6 T900 6 T1200 4" fill="none" stroke="var(--pine)" stroke-width="3" opacity=".55"/>
-  </svg>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="sno" aria-hidden="true"></canvas>
+
+<header class="hero" id="topp">
+  <div class="himmel" aria-hidden="true"></div>
+  <div class="nordlys" aria-hidden="true"></div>
+  <img class="hero-bg" id="hero-bg" alt="" hidden>
+  <img class="slede" id="slede" alt="" hidden>
   <div class="hero-inner">
-    <div class="eyebrow">Aksjekonkurranse · Europa</div>
-    <h1>Julekuler <span>2026</span></h1>
+    <div class="eyebrow"><span class="live"></span><span id="eyebrow">Live fra Europas børser</span></div>
+    <h1 class="tittel">Julekuler<span>2026</span></h1>
     <p class="sub" id="sub"></p>
+    <div class="ned" id="ned" aria-label="Nedtelling til julaften"></div>
     <div class="chips" id="chips"></div>
+    <div class="podium" id="podium" aria-label="Topp tre"></div>
+    <a class="pil" href="#app" aria-label="Gå til dashboardet">↓</a>
   </div>
-  <div class="wrap"><div class="baubles" id="baubles" aria-label="Stilling"></div></div>
 </header>
 
-<nav class="tabs" aria-label="Seksjoner"><div class="wrap">
-  <a href="#stilling">Stilling</a>
-  <a href="#utvikling">Utvikling</a>
-  <a href="#hver">Hver deltaker</a>
-  <a href="#dag">Dag for dag</a>
-  <a href="#portefoljer">Porteføljer</a>
-  <a href="#aksjer">Aksjer</a>
-  <a href="#regler">Regler</a>
-</div></nav>
+<div class="tape" id="tape" aria-label="Kursstripe"><div class="tape-spor" id="tape-spor"></div></div>
 
-<main class="wrap">
-  <div id="varsler"></div>
-
-  <section id="stilling">
-    <div class="sec-head"><div><h2>Stilling</h2><p id="stilling-sub"></p></div></div>
-    <div class="card"><div class="tw"><table id="tbl-stilling"></table></div></div>
-  </section>
-
-  <section id="utvikling">
-    <div class="sec-head">
-      <div><h2>Utvikling</h2><p>Akkumulert gevinst i kroner per spiller, dag for dag.</p></div>
-      <div class="seg" role="group" aria-label="Velg del av porteføljen" id="seg">
-        <button type="button" data-k="total" aria-pressed="true">Totalt</button>
-        <button type="button" data-k="long" aria-pressed="false">Long</button>
-        <button type="button" data-k="short" aria-pressed="false">Short</button>
+<div class="app" id="app">
+  <aside class="tre-kol" aria-label="Juletreet">
+    <div class="tre-sticky">
+      <div class="tre" id="tre">
+        <div class="tre-lag" id="tre-lag"></div>
+        <div class="front" id="front"></div>
+        <div id="kuler"></div>
+        <div class="kule-tip" id="kule-tip" role="status"></div>
       </div>
+      <div class="tre-info"><span><i style="background:var(--pos);box-shadow:0 0 8px var(--pos)"></i>Tjener</span><span><i style="background:var(--neg);box-shadow:0 0 8px var(--neg)"></i>Taper</span><span>Beste aksjer øverst</span></div>
+      <div class="hint" id="hint">Scroll for å pynte treet ↓</div>
     </div>
-    <div class="card chart-card">
-      <div class="legend" id="legend"></div>
-      <div id="chart" class="lin"></div>
-    </div>
-  </section>
+  </aside>
 
-  <section id="hver">
-    <div class="sec-head"><div><h2>Hver deltaker</h2><p>Utviklingen til hver enkelt, totalt i kroner. Alle har samme skala, så de kan sammenlignes direkte. Trykk for å se porteføljen.</p></div></div>
-    <div class="smaa" id="smaa"></div>
-  </section>
+  <main>
+    <nav class="tabs" role="tablist" aria-label="Seksjoner" id="tabs"><span class="ind" id="ind"></span></nav>
+    <div id="varsler"></div>
+    <div id="paneler"></div>
+  </main>
+</div>
 
-  <section id="dag">
-    <div class="sec-head"><div><h2>Dag for dag</h2><p>Total gevinst ved hver dags sluttkurs. Endringen fra dagen før står i grått. ★ = leder den dagen.</p></div></div>
-    <div class="card"><div class="tw"><table id="tbl-dag"></table></div></div>
-  </section>
-
-  <section id="portefoljer">
-    <div class="sec-head"><div><h2>Porteføljer</h2><p>Kursendring i lokal valuta, valutaeffekt mot NOK og gevinst per posisjon.</p></div></div>
-    <div class="pick-tabs" id="pf-tabs" role="group" aria-label="Velg spiller"></div>
-    <div class="card" id="pf"></div>
-  </section>
-
-  <section id="aksjer">
-    <div class="sec-head"><div><h2>Aksjer</h2><p>Alle valgte aksjer, hvem som har dem og hvordan de har gått (i NOK).</p></div></div>
-    <div class="card"><div class="tw"><table id="tbl-aksjer"></table></div></div>
-  </section>
-
-  <section id="regler" class="rules">
-    <div class="sec-head"><div><h2>Regler</h2></div></div>
-    <div class="card pad" id="regeltekst"></div>
-  </section>
-</main>
-<footer class="wrap" id="footer"></footer>
+<footer class="slutt" id="slutt">
+  <div class="slutt-fb" aria-hidden="true"></div>
+  <img class="slutt-bg" id="slutt-bg" alt="" hidden>
+  <div class="slutt-inner">
+    <h2>God jul</h2>
+    <p id="slutt-tekst"></p>
+    <div class="bunn" id="bunn"></div>
+  </div>
+</footer>
 
 <script>
-const D = {"innstillinger":{"navn":"Julekuler 2026","basisdato":"2026-12-01","startdato":"2026-12-02","sluttdato":"2026-12-24","innsats_per_posisjon":10000,"antall_long":5,"antall_short":5,"github_repo":"CKoomen01/julekuler-2026","github_branch":"main"},"laas":{"laast":false,"tid":null,"fingeravtrykk":null,"beregnet":null,"ok":true},"spillere":[],"advarsler":[],"borser":[{"kode":"OSL","navn":"Oslo Børs"},{"kode":"STO","navn":"Nasdaq Stockholm"},{"kode":"CPH","navn":"Nasdaq København"},{"kode":"HEL","navn":"Nasdaq Helsinki"},{"kode":"ICE","navn":"Nasdaq Island"},{"kode":"XETRA","navn":"Xetra (Tyskland)"},{"kode":"FRA","navn":"Börse Frankfurt"},{"kode":"PAR","navn":"Euronext Paris"},{"kode":"AMS","navn":"Euronext Amsterdam"},{"kode":"BRU","navn":"Euronext Brussel"},{"kode":"LIS","navn":"Euronext Lisboa"},{"kode":"DUB","navn":"Euronext Dublin"},{"kode":"MIL","navn":"Borsa Italiana (Milano)"},{"kode":"MAD","navn":"Bolsa de Madrid"},{"kode":"LSE","navn":"London Stock Exchange"},{"kode":"SIX","navn":"SIX Swiss Exchange"},{"kode":"VIE","navn":"Wiener Börse"},{"kode":"WSE","navn":"Warszawa (GPW)"},{"kode":"ATH","navn":"Athen"},{"kode":"PRA","navn":"Praha"},{"kode":"BUD","navn":"Budapest"}],"oppdatert":"2026-11-30T21:00:59+00:00","aksjer":{},"fx":{},"smaa_enheter":{"GBp":{"valuta":"GBP","faktor":0.01},"GBX":{"valuta":"GBP","faktor":0.01},"ILA":{"valuta":"ILS","faktor":0.01},"ZAc":{"valuta":"ZAR","faktor":0.01}}};
+const D = {"innstillinger":{"navn":"Julekuler 2026","basisdato":"2026-12-01","startdato":"2026-12-02","sluttdato":"2026-12-24","innsats_per_posisjon":10000,"antall_long":5,"antall_short":5,"github_repo":"CKoomen01/julekuler-2026","github_branch":"main"},"laas":{"laast":false,"tid":null,"fingeravtrykk":null,"beregnet":null,"ok":true},"spillere":[],"advarsler":[],"borser":[{"kode":"OSL","navn":"Oslo Børs"},{"kode":"STO","navn":"Nasdaq Stockholm"},{"kode":"CPH","navn":"Nasdaq København"},{"kode":"HEL","navn":"Nasdaq Helsinki"},{"kode":"ICE","navn":"Nasdaq Island"},{"kode":"XETRA","navn":"Xetra (Tyskland)"},{"kode":"FRA","navn":"Börse Frankfurt"},{"kode":"PAR","navn":"Euronext Paris"},{"kode":"AMS","navn":"Euronext Amsterdam"},{"kode":"BRU","navn":"Euronext Brussel"},{"kode":"LIS","navn":"Euronext Lisboa"},{"kode":"DUB","navn":"Euronext Dublin"},{"kode":"MIL","navn":"Borsa Italiana (Milano)"},{"kode":"MAD","navn":"Bolsa de Madrid"},{"kode":"LSE","navn":"London Stock Exchange"},{"kode":"SIX","navn":"SIX Swiss Exchange"},{"kode":"VIE","navn":"Wiener Börse"},{"kode":"WSE","navn":"Warszawa (GPW)"},{"kode":"ATH","navn":"Athen"},{"kode":"PRA","navn":"Praha"},{"kode":"BUD","navn":"Budapest"}],"bilder":{},"oppdatert":"2026-11-30T21:00:59+00:00","aksjer":{},"fx":{},"smaa_enheter":{"GBp":{"valuta":"GBP","faktor":0.01},"GBX":{"valuta":"GBP","faktor":0.01},"ILA":{"valuta":"ILS","faktor":0.01},"ZAc":{"valuta":"ZAR","faktor":0.01}}};
 (function () {
 "use strict";
 const I = D.innstillinger, STAKE = I.innsats_per_posisjon;
-const AK = D.aksjer || {}, FX = D.fx || {}, SMAA = D.smaa_enheter || {}, LAAS = D.laas || {};
+const AK = D.aksjer || {}, FX = D.fx || {}, SMAA = D.smaa_enheter || {}, LAAS = D.laas || {}, BILDER = D.bilder || {};
 const BORSNAVN = Object.fromEntries((D.borser || []).map(b => [b.kode, b.navn]));
+let lagret = null; try { lagret = localStorage.getItem("jk_fx"); } catch {}
+const ROLIG = lagret ? lagret === "0" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.toggle("rolig", ROLIG);
 const $ = s => document.querySelector(s);
 const el = (tag, attrs, ...kids) => {
   const e = document.createElement(tag);
@@ -293,6 +365,7 @@ const nf0 = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 0 });
 const nf2 = new Intl.NumberFormat("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const sign = v => (v > 0.0000001 ? "+" : v < -0.0000001 ? "−" : "");
 const kr = v => v == null ? "–" : sign(v) + nf0.format(Math.abs(Math.round(v))) + " kr";
+const krAbs = v => nf0.format(Math.abs(Math.round(v))) + " kr";
 const krKort = v => { const a = Math.abs(v); return sign(v) + (a >= 1000 ? nf0.format(a / 1000) + "k" : nf0.format(a)); };
 const pct = v => v == null ? "–" : sign(v) + nf2.format(Math.abs(v * 100)) + " %";
 const pris = v => v == null ? "–" : (v >= 1000 ? nf0 : nf2).format(v);
@@ -342,10 +415,10 @@ const startet = N > 1;
 
 /* ---------- beregning ---------- */
 function posisjon(id, retning) {
-  const a = AK[id] || {}, s = retning === "long" ? 1 : -1, t = id;
-  const b0 = lokal(t, I.basisdato), n0 = iNok(t, I.basisdato);
-  const verdier = AKSE.map(d => { const n = iNok(t, d); return n == null || !n0 ? 0 : STAKE * s * (n / n0 - 1); });
-  const l1 = lokal(t, SIST), n1 = iNok(t, SIST);
+  const a = AK[id] || {}, s = retning === "long" ? 1 : -1;
+  const b0 = lokal(id, I.basisdato), n0 = iNok(id, I.basisdato);
+  const verdier = AKSE.map(d => { const n = iNok(id, d); return n == null || !n0 ? 0 : STAKE * s * (n / n0 - 1); });
+  const l1 = lokal(id, SIST), n1 = iNok(id, SIST);
   const retLok = b0 && l1 != null ? l1 / b0 - 1 : null;
   const retNok = n0 && n1 != null ? n1 / n0 - 1 : null;
   return {
@@ -362,93 +435,262 @@ const SP = (D.spillere || []).map((s, i) => {
   const sum = arr => AKSE.map((_, j) => arr.reduce((a, p) => a + p.verdier[j], 0));
   const L = sum(long), S = sum(short), T = L.map((v, j) => v + S[j]);
   const kapital = (long.length + short.length) * STAKE || 1;
-  const alle = [...long, ...short].filter(p => !p.feil || p.start != null);
+  const alle = [...long, ...short].filter(p => !p.feil);
   const best = alle.reduce((b, p) => !b || p.gevinst > b.gevinst ? p : b, null);
   const verst = alle.reduce((b, p) => !b || p.gevinst < b.gevinst ? p : b, null);
   return { navn: s.navn, i, long, short, serie: { total: T, long: L, short: S }, total: T[N - 1], L: L[N - 1], S: S[N - 1],
            iDag: N > 1 ? T[N - 1] - T[N - 2] : 0, pct: T[N - 1] / kapital, kapital, best, verst };
 });
 const RANG = [...SP].sort((a, b) => b.total - a.total || a.navn.localeCompare(b.navn));
+const POS = SP.flatMap(s => [...s.long, ...s.short].map(p => ({ p, s })));
+const UNIKE = (() => { const m = new Map(); for (const { p, s } of POS) { if (!m.has(p.id)) m.set(p.id, { p, long: [], short: [] }); m.get(p.id)[p.retning].push(s); } return [...m.values()]; })();
 
-/* ---------- header ---------- */
-function header() {
+/* ---------- bilder ---------- */
+function bilde(img, navn) {
+  if (!BILDER[navn]) return false;
+  img.src = BILDER[navn]; img.hidden = false;
+  img.addEventListener("error", () => { img.hidden = true; }, { once: true });
+  return true;
+}
+
+/* ---------- små animasjoner ---------- */
+function telle(node, til, fmt, ms = 1100) {
+  if (ROLIG || !til) { node.textContent = fmt(til); return; }
+  const t0 = performance.now();
+  const steg = t => { const x = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - x, 3); node.textContent = fmt(til * e); if (x < 1) requestAnimationFrame(steg); };
+  requestAnimationFrame(steg);
+}
+document.addEventListener("pointermove", e => {
+  const k = e.target.closest && e.target.closest(".glass"); if (!k) return;
+  const r = k.getBoundingClientRect(); k.style.setProperty("--mx", (e.clientX - r.left) + "px"); k.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
+/* ---------- snø ---------- */
+function sno() {
+  if (ROLIG) return;
+  const c = $("#sno"), ctx = c.getContext("2d");
+  let W, H, dpr, fnugg = [];
+  const lag = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(130, W * H / 11000));
+    fnugg = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .5, v: Math.random() * .6 + .25, s: Math.random() * Math.PI * 2, a: Math.random() * .5 + .25 }));
+  };
+  lag(); addEventListener("resize", lag);
+  let sist = performance.now();
+  const tegn = t => {
+    const dt = Math.min(50, t - sist) / 16.7; sist = t;
+    if (!document.hidden) {
+      ctx.clearRect(0, 0, W, H);
+      for (const f of fnugg) {
+        f.y += f.v * f.r * .55 * dt; f.s += .012 * dt; f.x += Math.sin(f.s) * .35 * dt;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "#fff"; ctx.fill();
+      }
+    }
+    requestAnimationFrame(tegn);
+  };
+  requestAnimationFrame(tegn);
+}
+
+/* ---------- hero ---------- */
+function hero() {
   const n = SP.length;
-  $("#sub").textContent = `${n ? n + " spillere" : "Spillere"} · 5 long og 5 short i europeiske aksjer · ${nf0.format(STAKE)} kr i hver posisjon · 2.–24. desember 2026`;
-  const idag = new Date(), jul = new Date(Date.UTC(2026, 11, 24));
-  const dagerIgjen = Math.ceil((jul - Date.UTC(idag.getFullYear(), idag.getMonth(), idag.getDate())) / 864e5);
+  bilde($("#hero-bg"), "hero");
+  bilde($("#slede"), "slede");
+  $("#sub").textContent = `${n ? n + " deltakere · " : ""}5 long og 5 short i europeiske aksjer · ${nf0.format(STAKE)} kr i hver kule · 2.–24. desember`;
+  if (!startet) $("#eyebrow").textContent = "Børsklokka ringer onsdag 2. desember";
+
+  // nedtelling til julaften (00:00 norsk tid)
+  const maal = Date.parse("2026-12-24T00:00:00+01:00"), ned = $("#ned");
+  const felt = ["dager", "timer", "min", "sek"].map(t => { const b = el("b", { text: "0" }); ned.append(el("div", {}, b, el("small", { text: t }))); return b; });
+  const tikk = () => {
+    let s = Math.max(0, Math.floor((maal - Date.now()) / 1000));
+    if (!s) { ned.textContent = ""; ned.append(el("div", { style: "min-width:auto;padding:12px 20px" }, el("b", { text: "God jul! 🎄" }), el("small", { text: "Det er julaften" }))); return; }
+    const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+    v.forEach((x, k) => felt[k].textContent = k ? String(x).padStart(2, "0") : String(x));
+    setTimeout(tikk, 1000 - Date.now() % 1000);
+  };
+  tikk();
+
   const chips = $("#chips");
   const oppd = D.oppdatert ? new Date(D.oppdatert) : null;
-  const gammel = oppd && (Date.now() - oppd) > 26 * 36e5;
-  if (oppd) chips.append(el("span", { class: "chip" }, el("span", { class: "dot" + (gammel ? " stale" : "") }), "Oppdatert ",
+  if (oppd) chips.append(el("span", { class: "chip" }, el("span", { class: "dot" + ((Date.now() - oppd) > 26 * 36e5 ? " gul" : "") }), "Oppdatert ",
     el("b", { text: oppd.toLocaleString("nb-NO", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Oslo" }) })));
   if (n) chips.append(LAAS.laast
-    ? el("a", { class: "chip", href: "#regler", style: "text-decoration:none" }, el("span", { class: "dot laast" }), "🔒 Låst ", el("b", { text: new Date(LAAS.tid).toLocaleString("nb-NO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Oslo" }) }))
-    : el("span", { class: "chip" }, el("span", { class: "dot apen" }), "Ikke låst ennå"));
-  chips.append(el("span", { class: "chip" }, startet ? "Handelsdag " : "Starter ", el("b", { text: startet ? String(N - 1) : "onsdag 2. desember" })));
-  if (dagerIgjen > 0) chips.append(el("span", { class: "chip" }, el("b", { text: String(dagerIgjen) }), dagerIgjen === 1 ? " dag til julaften" : " dager til julaften"));
-  else chips.append(el("span", { class: "chip" }, el("b", { text: "God jul! 🎄" }), " Konkurransen er ferdig"));
+    ? el("span", { class: "chip" }, "🔒 Låst ", el("b", { text: new Date(LAAS.tid).toLocaleString("nb-NO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Oslo" }) }))
+    : el("span", { class: "chip" }, el("span", { class: "dot gul" }), "Ikke låst ennå"));
+  chips.append(el("span", { class: "chip" }, startet ? "Handelsdag " : "Start ", el("b", { text: startet ? String(N - 1) : "ons. 2. des." })));
 
-  const box = $("#baubles");
-  if (!n) { box.append(el("div", { class: "empty" }, "Ingen deltakere ennå. Porteføljene legges inn av admin.")); return; }
-  const maks = Math.max(...RANG.map(s => Math.abs(s.total)), 1);
-  RANG.forEach((s, r) => {
-    const tråd = startet ? 18 + Math.round(36 * (1 - (s.total + maks) / (2 * maks))) : 22 + (r % 2) * 14;
-    const R = r === 0 && startet ? 30 : 25, W = 80, H = tråd + 10 + R * 2 + 4, cx = W / 2, cy = tråd + 10 + R;
+  const box = $("#podium");
+  if (!n) { box.append(el("div", { class: "tom", text: "Ingen deltakere ennå. Porteføljene legges inn av admin." })); return; }
+  RANG.slice(0, 3).forEach((s, r) => {
+    const R = r === 0 ? 36 : 29, W = 96, traad = r === 0 ? 16 : 34, H = traad + 12 + R * 2 + 8, cx = W / 2, cy = traad + 12 + R;
     const svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" });
-    const gid = "g" + s.i;
-    const defs = sv("defs", {}), g = sv("radialGradient", { id: gid, cx: "35%", cy: "30%", r: "75%" });
-    g.append(sv("stop", { offset: "0%", "stop-color": "#fff", "stop-opacity": ".55" }), sv("stop", { offset: "35%", "stop-color": "#fff", "stop-opacity": "0" }));
-    defs.append(g); svg.append(defs);
-    svg.append(sv("line", { x1: cx, y1: 0, x2: cx, y2: tråd, stroke: "var(--muted)", "stroke-width": 1 }));
-    svg.append(sv("rect", { x: cx - 6, y: tråd, width: 12, height: 10, rx: 2, fill: "var(--gold)" }));
+    const gid = "pg" + s.i, fid = "pf" + s.i;
+    const defs = sv("defs", {});
+    const g = sv("radialGradient", { id: gid, cx: "35%", cy: "30%", r: "75%" });
+    g.append(sv("stop", { offset: "0%", "stop-color": "#fff", "stop-opacity": ".7" }), sv("stop", { offset: "30%", "stop-color": "#fff", "stop-opacity": "0" }));
+    const f = sv("filter", { id: fid, x: "-60%", y: "-60%", width: "220%", height: "220%" });
+    f.append(sv("feGaussianBlur", { stdDeviation: 8 }));
+    defs.append(g, f); svg.append(defs);
+    svg.append(sv("line", { x1: cx, y1: 0, x2: cx, y2: traad, stroke: "rgba(255,211,107,.6)", "stroke-width": 1 }));
+    svg.append(sv("rect", { x: cx - 7, y: traad, width: 14, height: 12, rx: 2, fill: "var(--gold)" }));
+    svg.append(sv("circle", { cx, cy, r: R, fill: farge(s.i), filter: `url(#${fid})`, opacity: .8 }));
     svg.append(sv("circle", { cx, cy, r: R, fill: farge(s.i) }));
     svg.append(sv("circle", { cx, cy, r: R, fill: `url(#${gid})` }));
-    svg.append(sv("path", { d: `M${cx - R + 4} ${cy + 4} Q${cx} ${cy + 14} ${cx + R - 4} ${cy + 4}`, fill: "none", stroke: "#fff", "stroke-opacity": ".35", "stroke-width": 2 }));
-    if (r === 0 && startet) svg.append(sv("path", { d: `M${cx} ${cy - 9} l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z`, fill: "#fff", "fill-opacity": ".9" }));
-    const a = el("a", { class: "bauble", href: "#portefoljer", "data-i": s.i, title: `Se porteføljen til ${s.navn}` }, svg,
-      el("div", { class: "bn", text: `${r + 1}. ${s.navn}` }),
-      el("div", { class: "bv num " + cls(s.total), text: kr(s.total) }),
-      el("div", { class: "bp num", text: pct(s.pct) }));
-    a.addEventListener("click", () => velgPf(s.i));
+    svg.append(sv("path", { d: `M${cx - R + 5} ${cy + 5} Q${cx} ${cy + 17} ${cx + R - 5} ${cy + 5}`, fill: "none", stroke: "#fff", "stroke-opacity": ".4", "stroke-width": 2 }));
+    if (r === 0 && startet) svg.append(sv("path", { d: `M${cx} ${cy - 10} l2.9 6 6.6.9-4.8 4.6 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.6 6.6-.9z`, fill: "#fff", "fill-opacity": ".95" }));
+    const bv = el("div", { class: "bv num " + cls(s.total) });
+    const a = el("a", { class: "pk", href: "#app", title: `Se porteføljen til ${s.navn}` }, svg,
+      el("div", { class: "bn", text: `${r + 1}. ${s.navn}` }), bv, el("div", { class: "bp num", text: pct(s.pct) }));
+    a.addEventListener("click", () => velgFane("portefoljer", s.i));
     box.append(a);
+    telle(bv, s.total, kr);
   });
 }
 
-/* ---------- varsler ---------- */
-function varsler() {
-  const liste = [...(D.advarsler || [])];
-  const sett = new Set();
-  for (const s of SP) for (const p of [...s.long, ...s.short]) if (p.feil && !sett.has(p.id)) { sett.add(p.id); liste.push(`${p.t} (${p.borsNavn || p.bors}): ${p.feil}`); }
-  const box = $("#varsler");
-  if (liste.length) {
-    const ul = el("ul"); liste.forEach(t => ul.append(el("li", { text: t })));
-    box.append(el("div", { class: "notice" + (LAAS.laast && !LAAS.ok ? " err" : ""), role: "status" }, el("b", { text: "Sjekk dette:" }), ul));
+/* ---------- kursstripe ---------- */
+function tape() {
+  const spor = $("#tape-spor");
+  const lag = () => {
+    const d = el("div", { class: "tape-del" });
+    if (!UNIKE.length) ["🎄 Julekuler 2026", "5 long · 5 short", "Europeiske aksjer", "Børsklokka ringer 2. desember", "Porteføljene kommer snart"].forEach(t => d.append(el("span", { text: t })));
+    for (const u of [...UNIKE].sort((a, b) => (b.p.retNok ?? 0) - (a.p.retNok ?? 0))) {
+      const r = u.p.retNok;
+      d.append(el("span", {}, el("b", { text: u.p.t }), el("span", { class: "mut", text: u.p.bors }),
+        startet && r != null ? el("span", { class: "num " + cls(r), text: (r > 0 ? "▲ " : r < 0 ? "▼ " : "") + pct(r).replace(/^[+−]/, "") }) : el("span", { class: "mut", text: "venter" })));
+    }
+    return d;
+  };
+  spor.append(lag(), lag());
+  spor.style.setProperty("--dur", Math.max(30, (UNIKE.length || 5) * 3.2) + "s");
+}
+
+/* ---------- juletreet ---------- */
+const TRE = { topp: .05, bunn: .92, halv: .40 };   // tregeometri som andel av bildet
+let treBoks = null;
+function tre() {
+  const lagE = $("#tre-lag");
+  const img = el("img", { alt: "" });
+  if (!bilde(img, "tre")) lagE.append(treSvg()); else { lagE.append(img); img.addEventListener("error", () => lagE.append(treSvg()), { once: true }); }
+
+  // stjerne
+  const stj = el("button", { class: "stjerne", type: "button", "aria-label": RANG.length && startet ? `Lederen: ${RANG[0].navn}` : "Stjerna" });
+  const s = sv("svg", { width: 54, height: 54, viewBox: "0 0 24 24" });
+  s.append(sv("path", { d: "M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z", fill: "#ffe08a", stroke: "#fff6d0", "stroke-width": .6 }));
+  stj.append(s); stj.style.top = TRE.topp * 100 + "%";
+  stj.addEventListener("click", e => gnister(e.currentTarget));
+  $("#tre").append(stj);
+  if (RANG.length && startet) $("#tre").append(el("div", { class: "leder-merke", style: `top:calc(${TRE.topp * 100}% + 26px)`, text: `★ ${RANG[0].navn} leder` }));
+
+  // kuler: én per posisjon, sortert slik at de beste henger øverst
+  const liste = [...POS].sort((a, b) => b.p.gevinst - a.p.gevinst || a.p.t.localeCompare(b.p.t));
+  const M = liste.length, maks = Math.max(1, ...liste.map(x => Math.abs(x.p.gevinst)));
+  const kuler = $("#kuler"), tip = $("#kule-tip");
+  liste.forEach(({ p, s }, k) => {
+    const t = (k + .5) / Math.max(M, 1);
+    const y = .15 + .72 * Math.pow(t, .92);
+    const halv = TRE.halv * (y - TRE.topp) / (TRE.bunn - TRE.topp);
+    const vinkel = k * 2.39996 + .7, dybde = (Math.sin(vinkel) + 1) / 2;
+    const x = .5 + halv * .8 * Math.cos(vinkel);
+    const g = p.gevinst, type = !startet || Math.abs(g) < .5 ? "n" : g > 0 ? "g" : "r";
+    const b = el("button", { class: `kule ${type}`, type: "button", "data-y": y,
+      "aria-label": `${p.t}, ${p.retning} for ${s.navn}, ${kr(g)}`,
+      style: `left:${x * 100}%;top:${y * 100}%;z-index:${Math.round(dybde * 10) + 2};--o:${(.72 + .28 * dybde).toFixed(2)};--d:${(-k * .37) % 4}s;--t:${3 + (k % 5) * .4}s;--sk:${(.85 + .3 * Math.sqrt(Math.abs(g) / maks)) * (.8 + .2 * dybde)}` },
+      el("span", { class: "sv" }, el("span", { class: "snor" }), el("span", { class: "hette" }), el("span", { class: "ball" })));
+    const vis = () => {
+      tip.textContent = "";
+      tip.append(el("div", {}, el("b", { text: p.t + " " }), el("span", { class: "tag " + p.retning, text: p.retning })),
+        el("div", { class: "mut", text: `${p.navn} · ${s.navn}` }),
+        el("div", { class: "num " + cls(g), style: "font-weight:700;margin-top:3px", text: startet ? `${kr(g)} (${pct(g / STAKE)})` : "Starter 2. desember" }));
+      const tb = $("#tre").getBoundingClientRect(), r = b.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(r.left - tb.left + r.width / 2 - 90, 0), tb.width - 180) + "px";
+      tip.style.top = (r.bottom - tb.top + 8) + "px"; tip.style.opacity = 1;
+    };
+    b.addEventListener("pointerenter", vis); b.addEventListener("focus", vis);
+    b.addEventListener("pointerleave", () => tip.style.opacity = 0); b.addEventListener("blur", () => tip.style.opacity = 0);
+    b.addEventListener("click", () => { velgFane("portefoljer", s.i); $("#app").scrollIntoView({ behavior: ROLIG ? "auto" : "smooth" }); });
+    kuler.append(b);
+  });
+  storrelse();
+  addEventListener("resize", storrelse);
+}
+function storrelse() {
+  const kol = $(".tre-sticky"), boks = $("#tre");
+  const maksH = kol.clientHeight - 90, maksW = kol.clientWidth;
+  let h = Math.min(maksH, maksW * 16 / 9), w = h * 9 / 16;
+  boks.style.width = w + "px"; boks.style.height = h + "px";
+  const basis = Math.max(14, Math.min(30, w / 17));
+  document.querySelectorAll(".kule").forEach(k => k.style.setProperty("--s", (basis * parseFloat(k.style.getPropertyValue("--sk"))).toFixed(1) + "px"));
+  treBoks = { w, h };
+  vekst();
+}
+function treSvg() {
+  const s = sv("svg", { viewBox: "0 0 900 1600", preserveAspectRatio: "none", "aria-hidden": "true" });
+  const defs = sv("defs", {});
+  const lg = sv("linearGradient", { id: "grn", x1: 0, y1: 0, x2: 0, y2: 1 });
+  lg.append(sv("stop", { offset: "0", "stop-color": "#1d6b45" }), sv("stop", { offset: "1", "stop-color": "#083321" }));
+  const glo = sv("filter", { id: "glo" }); glo.append(sv("feGaussianBlur", { stdDeviation: 4 }));
+  defs.append(lg, glo); s.append(defs);
+  s.append(sv("rect", { x: 410, y: 1430, width: 80, height: 130, rx: 10, fill: "#3b2414" }));
+  const topp = 80, bunn = 1470, lag = 8;
+  for (let k = lag - 1; k >= 0; k--) {
+    const y0 = topp + (bunn - topp) * (k / lag) * .92, y1 = topp + (bunn - topp) * ((k + 1) / lag);
+    const hw = 360 * ((k + 1) / lag) + 20;
+    s.append(sv("path", { d: `M450 ${y0 - 40} C ${450 - hw * .3} ${y0 + 80}, ${450 - hw * .8} ${y1 - 60}, ${450 - hw} ${y1} Q 450 ${y1 + 40} ${450 + hw} ${y1} C ${450 + hw * .8} ${y1 - 60}, ${450 + hw * .3} ${y0 + 80}, 450 ${y0 - 40} Z`, fill: "url(#grn)", stroke: "#0b2b1c", "stroke-width": 3 }));
   }
-  if (!startet && SP.length) box.append(el("div", { class: "notice info" }, el("b", { text: "Før start: " }),
-    "Startkursen er sluttkursen tirsdag 1. desember. Fram til børsslutt viser siden siste kjente kurs som startkurs. Gevinstene begynner å telle fra onsdag 2. desember."));
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 170; k++) {
+    const y = topp + 60 + rnd() * (bunn - topp - 80), hw = 380 * (y - topp) / (bunn - topp);
+    const x = 450 + (rnd() * 2 - 1) * hw * .85, c = sv("circle", { cx: x, cy: y, r: 3 + rnd() * 3, fill: "#ffe7a8", filter: "url(#glo)", opacity: .9 });
+    if (!ROLIG) { const a = sv("animate", { attributeName: "opacity", values: ".25;1;.25", dur: (2 + rnd() * 3).toFixed(1) + "s", begin: (rnd() * 3).toFixed(1) + "s", repeatCount: "indefinite" }); c.append(a); }
+    s.append(c);
+  }
+  return s;
+}
+function gnister(fra) {
+  if (ROLIG) return;
+  const tb = $("#tre").getBoundingClientRect(), r = fra.getBoundingClientRect();
+  for (let k = 0; k < 26; k++) {
+    const a = k / 26 * Math.PI * 2, d = 60 + Math.random() * 90;
+    const g = el("span", { class: "gnist", style: `left:${r.left - tb.left + r.width / 2}px;top:${r.top - tb.top + r.height / 2}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px` });
+    $("#tre").append(g); setTimeout(() => g.remove(), 950);
+  }
+}
+let vekstVerdi = -1;
+function vekst() {
+  const boks = $("#tre"); if (!boks) return;
+  const smal = innerWidth <= 1000, vh = innerHeight;
+  let t;
+  if (smal) {
+    const r = $(".tre-sticky").getBoundingClientRect();
+    t = (vh * .85 - r.top) / (r.height * .9);
+  } else {
+    const appTopp = $("#app").getBoundingClientRect().top + scrollY;
+    const maks = document.documentElement.scrollHeight - vh;
+    t = (scrollY - (appTopp - vh * .9)) / Math.max(1, maks - (appTopp - vh * .9));
+  }
+  t = Math.max(0, Math.min(1, t));
+  const v = .2 + .8 * t;
+  if (Math.abs(v - vekstVerdi) < .002) return;
+  vekstVerdi = v;
+  boks.style.setProperty("--vekst", v.toFixed(4));
+  $("#front").style.opacity = v > .985 ? 0 : 1;
+  $("#hint").style.opacity = v > .97 ? 0 : 1;
+  document.querySelectorAll(".kule").forEach(k => k.classList.toggle("synlig", +k.dataset.y <= v - .01));
 }
 
-/* ---------- stillingstabell ---------- */
-function stilling() {
-  $("#stilling-sub").textContent = startet ? `Etter ${dLang(SIST)}. ${SP.length ? "Kapital per spiller: " + nf0.format(SP[0].kapital) + " kr (10 × " + nf0.format(STAKE) + " kr)." : ""}`
-    : "Ingen handelsdager ennå. Alle står på 0 kr.";
-  const t = $("#tbl-stilling");
-  t.append(el("thead", {}, el("tr", {}, ...["Spiller", "Totalt", "Avkastning", "Long", "Short", "Siste dag", "Beste pick", "Verste pick"].map((h, i) => el("th", { text: h, class: i > 5 ? "l" : "" })))));
-  const tb = el("tbody");
-  if (!RANG.length) tb.append(el("tr", {}, el("td", { colspan: 8, class: "mut", text: "Ingen spillere ennå." })));
-  RANG.forEach((s, r) => {
-    const pickCelle = p => p ? el("td", { class: "l" }, el("span", { class: "tk", text: p.t + " " }), el("span", { class: "tag " + p.retning, text: p.retning }), " ", num(p.gevinst, kr)) : el("td", { class: "l mut", text: "–" });
-    tb.append(el("tr", {},
-      el("td", {}, el("span", { class: "rank" + (r === 0 && startet ? " r1" : ""), text: String(r + 1) }), el("span", { class: "who" }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), s.navn)),
-      el("td", { style: "font-weight:700" }, num(s.total, kr)), el("td", {}, num(s.pct, pct)),
-      el("td", {}, num(s.L, kr)), el("td", {}, num(s.S, kr)), el("td", {}, num(s.iDag, kr)),
-      pickCelle(startet ? s.best : null), pickCelle(startet ? s.verst : null)));
-  });
-  t.append(tb);
+/* ---------- parallakse ---------- */
+function parallakse() {
+  const y = scrollY, hero = $("#hero-bg"), sl = $("#slutt-bg");
+  if (!ROLIG && !hero.hidden && y < innerHeight * 1.2) hero.style.transform = `translateY(${y * .35}px) scale(${1 + y / 6000})`;
+  if (!ROLIG && !sl.hidden) { const r = $("#slutt").getBoundingClientRect(); if (r.top < innerHeight) sl.style.transform = `translateY(${(r.top - innerHeight) * -.18}px)`; }
 }
+let rafPaa = false;
+addEventListener("scroll", () => { if (rafPaa) return; rafPaa = true; requestAnimationFrame(() => { rafPaa = false; vekst(); parallakse(); }); }, { passive: true });
 
 /* ---------- graf ---------- */
-let modus = "total";
 function niceTicks(min, max, n) {
   const span = max - min || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
   const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
@@ -456,15 +698,12 @@ function niceTicks(min, max, n) {
   for (let v = lo; v <= hi + step / 2; v += step) out.push(Math.round(v * 1e6) / 1e6);
   return out;
 }
-/* Generisk linjediagram med trådkors og verktøytips.
-   serier: [{ navn, farge, verdier, bredde?, strek? }] */
 function linjediagram(box, serier, o = {}) {
   box.textContent = "";
   const W = Math.max(box.clientWidth, 240), smal = W < 560, kompakt = !!o.kompakt;
-  const H = o.hoyde || (smal ? 290 : 370);
+  const H = o.hoyde || (smal ? 290 : 380);
   const direkte = !!o.direkte && serier.length <= 4;
-  const m = kompakt ? { t: 8, r: 12, b: 22, l: 46 }
-    : { t: 14, r: direkte ? (smal ? 70 : 96) : 18, b: 30, l: smal ? 48 : 62 };
+  const m = kompakt ? { t: 8, r: 12, b: 22, l: 46 } : { t: 14, r: direkte ? (smal ? 70 : 96) : 18, b: 30, l: smal ? 48 : 62 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const vals = serier.flatMap(s => s.verdier);
   const [lo, hi] = o.yDomene || [Math.min(0, ...vals), Math.max(0, ...vals)];
@@ -474,7 +713,7 @@ function linjediagram(box, serier, o = {}) {
   const Y = v => m.t + ih - ((v - y0) / (y1 - y0 || 1)) * ih;
   const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria || "Linjediagram" });
   for (const v of ticks) {
-    svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--grid)", "stroke-width": 1 }));
+    svg.append(sv("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: v === 0 ? "rgba(255,255,255,.3)" : "var(--grid)", "stroke-width": 1 }));
     const tx = sv("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 11 });
     tx.textContent = krKort(v); svg.append(tx);
   }
@@ -485,14 +724,16 @@ function linjediagram(box, serier, o = {}) {
     const tx = sv("text", { x: X(j), y: H - (kompakt ? 6 : 10), "text-anchor": anker, fill: "var(--muted)", "font-size": 11 });
     tx.textContent = j === 0 ? "Start" : dKort(d); svg.append(tx);
   });
-  const crossV = sv("line", { y1: m.t, y2: m.t + ih, stroke: "var(--text-2)", "stroke-width": 1, opacity: 0 });
+  const crossV = sv("line", { y1: m.t, y2: m.t + ih, stroke: "rgba(255,255,255,.5)", "stroke-width": 1, opacity: 0 });
   svg.append(crossV);
   const sist = s => s.verdier[N - 1];
   for (const s of [...serier].sort((a, b) => (a.bredde || 2) - (b.bredde || 2) || sist(a) - sist(b))) {
     const d = s.verdier.map((v, j) => (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
-    const attr = { d, fill: "none", stroke: s.farge, "stroke-width": s.bredde || 2, "stroke-linejoin": "round", "stroke-linecap": "round" };
+    const attr = { d, fill: "none", stroke: s.farge, "stroke-width": s.bredde || 2, "stroke-linejoin": "round", "stroke-linecap": "round", class: "data", style: `--glod:${s.farge}` };
     if (s.strek) attr["stroke-dasharray"] = s.strek;
-    svg.append(sv("path", attr));
+    const p = sv("path", attr);
+    if (!ROLIG) { const l = 4000; p.style.strokeDasharray = s.strek ? "" : l; p.style.strokeDashoffset = s.strek ? "" : l; if (!s.strek) requestAnimationFrame(() => { p.style.transition = "stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1)"; p.style.strokeDashoffset = 0; }); }
+    svg.append(p);
     svg.append(sv("circle", { cx: X(N - 1), cy: Y(sist(s)), r: 4, fill: s.farge, stroke: "var(--surface)", "stroke-width": 2 }));
   }
   if (direkte) {
@@ -533,68 +774,189 @@ function linjediagram(box, serier, o = {}) {
   ov.addEventListener("blur", skjul);
   ov.addEventListener("click", e => e.stopPropagation());
   ov.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); vis(Math.max(0, Math.min(N - 1, (idx ?? N - 1) + (e.key === "ArrowLeft" ? -1 : 1)))); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); vis(Math.max(0, Math.min(N - 1, (idx ?? N - 1) + (e.key === "ArrowLeft" ? -1 : 1)))); }
     if (e.key === "Escape") skjul();
   });
 }
-
-/* Hovedgraf: alle deltakere sammenlignet */
-function graf() {
-  const box = $("#chart"), leg = $("#legend");
-  box.textContent = ""; leg.textContent = "";
-  if (!SP.length) { box.append(el("div", { class: "chart-empty", text: "Grafen vises når porteføljene er lagt inn." })); return; }
-  if (SP.length > 1) SP.forEach(s => leg.append(el("span", {}, el("i", { style: `background:${farge(s.i)}` }), s.navn)));
-  if (!startet) { box.append(el("div", { class: "chart-empty", text: "Utviklingen vises fra første handelsdag, onsdag 2. desember." })); return; }
-  linjediagram(box, SP.map(s => ({ navn: s.navn, farge: farge(s.i), verdier: s.serie[modus] })),
-    { direkte: true, aria: "Akkumulert gevinst per deltaker" });
+function spark(verdier, w = 74, h = 22, farge = "var(--text-2)") {
+  const svg = sv("svg", { width: w, height: h, class: "spark", "aria-hidden": "true" });
+  if (verdier.length < 2) return svg;
+  const mn = Math.min(0, ...verdier), mx = Math.max(0, ...verdier), sp = mx - mn || 1;
+  const X = j => 1 + (j / (verdier.length - 1)) * (w - 2), Y = v => h - 2 - ((v - mn) / sp) * (h - 4);
+  svg.append(sv("line", { x1: 0, x2: w, y1: Y(0), y2: Y(0), stroke: "var(--grid)", "stroke-width": 1 }));
+  svg.append(sv("path", { d: verdier.map((v, j) => (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1)).join(" "), fill: "none", stroke: farge, "stroke-width": 1.6, "stroke-linejoin": "round" }));
+  return svg;
 }
-$("#seg").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  modus = b.dataset.k;
-  for (const x of $("#seg").children) x.setAttribute("aria-pressed", String(x === b));
-  graf();
-});
+const tomt = tekst => el("div", { class: "chart-empty", text: tekst });
 
-/* Små grafer: én per deltaker, felles skala */
-function smaa() {
-  const box = $("#smaa"); box.textContent = "";
-  if (!SP.length) { box.append(el("div", { class: "card pad mut", text: "Vises når porteføljene er lagt inn." })); return; }
-  const alle = SP.flatMap(s => s.serie.total);
-  const dom = [Math.min(0, ...alle), Math.max(0, ...alle)];
+/* ================= FANER ================= */
+const FANER = [
+  { id: "stilling", navn: "Stilling", tittel: "Stillingen", tekst: "Hvem leder kappløpet mot julaften? Nissen oppsummerer, og tabellen viser alt." },
+  { id: "utvikling", navn: "Utvikling", tittel: "Utviklingen", tekst: "Akkumulert gevinst i kroner for alle deltakerne, dag for dag, i samme graf." },
+  { id: "hver", navn: "Hver deltaker", tittel: "Hver deltaker", tekst: "Én graf per deltaker med felles skala, så de kan sammenlignes direkte. Trykk for å se porteføljen." },
+  { id: "dag", navn: "Dag for dag", tittel: "Dag for dag", tekst: "Total gevinst ved hver dags sluttkurs. Endringen fra dagen før står under. ★ = dagens leder." },
+  { id: "portefoljer", navn: "Porteføljer", tittel: "Porteføljene", tekst: "Kursendring i lokal valuta, valutaeffekt mot NOK og gevinst for hver av de ti kulene." },
+  { id: "aksjer", navn: "Aksjer", tittel: "Aksjene", tekst: "Alle valgte aksjer, hvem som har dem og hvordan de har gått i NOK." }
+];
+let aktiv = null, valgt = RANG.length ? RANG[0].i : null, modus = "total";
+const bygget = {};
+function lagFaner() {
+  const nav = $("#tabs"), pan = $("#paneler");
+  FANER.forEach((f, k) => {
+    const b = el("button", { role: "tab", id: "tab-" + f.id, "aria-controls": "p-" + f.id, "aria-selected": "false", tabindex: -1, type: "button", text: f.navn });
+    b.addEventListener("click", () => velgFane(f.id));
+    nav.append(b);
+    const forrige = FANER[k - 1], neste = FANER[k + 1];
+    const navBtn = (x, retning) => { const n = el("button", { type: "button", text: retning < 0 ? `← ${x ? x.navn : ""}` : `${x ? x.navn : ""} →` }); if (!x) n.hidden = true; else n.addEventListener("click", () => { velgFane(x.id); $("#app").scrollIntoView({ behavior: ROLIG ? "auto" : "smooth" }); }); return n; };
+    const verktoy = el("div", { class: "ph-verktoy" });
+    pan.append(el("section", { class: "panel", id: "p-" + f.id, role: "tabpanel", "aria-labelledby": "tab-" + f.id, hidden: "" },
+      el("div", { class: "panel-head" },
+        el("div", {}, el("div", { class: "ph-nr", text: `${String(k + 1).padStart(2, "0")} / ${String(FANER.length).padStart(2, "0")} · ${f.navn}` }), el("h2", { text: f.tittel }), el("p", { text: f.tekst })),
+        verktoy),
+      el("div", { class: "panel-body" }),
+      el("div", { class: "panel-nav" }, navBtn(forrige, -1), navBtn(neste, 1))));
+  });
+  nav.addEventListener("keydown", e => {
+    const k = FANER.findIndex(f => f.id === aktiv);
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const n = FANER[(k + (e.key === "ArrowRight" ? 1 : -1) + FANER.length) % FANER.length]; velgFane(n.id); $("#tab-" + n.id).focus(); }
+  });
+  // sveip mellom faner på mobil
+  let x0 = null, y0 = null;
+  pan.addEventListener("touchstart", e => { if (e.target.closest(".tw,.lin,.tabs")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  pan.addEventListener("touchend", e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { const k = FANER.findIndex(f => f.id === aktiv), n = FANER[k + (dx < 0 ? 1 : -1)]; if (n) velgFane(n.id); }
+  }, { passive: true });
+}
+function velgFane(id, spiller) {
+  if (spiller != null) valgt = spiller;
+  const fra = FANER.findIndex(f => f.id === aktiv), til = FANER.findIndex(f => f.id === id);
+  if (til < 0) return;
+  const bytte = id !== aktiv;
+  aktiv = id;
+  for (const f of FANER) {
+    const p = $("#p-" + f.id), b = $("#tab-" + f.id), paa = f.id === id;
+    b.setAttribute("aria-selected", String(paa)); b.tabIndex = paa ? 0 : -1;
+    if (paa) {
+      p.hidden = false;
+      if (bytte) { p.classList.remove("fra-v"); void p.offsetWidth; p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; if (fra > til) p.classList.add("fra-v"); }
+    } else p.hidden = true;
+  }
+  const b = $("#tab-" + id);
+  plasserInd();
+  const nav = $("#tabs"); nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: ROLIG ? "auto" : "smooth" });
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  tegnFane(id);
+  requestAnimationFrame(vekst);
+}
+function plasserInd() {
+  if (!aktiv) return;
+  const b = $("#tab-" + aktiv), ind = $("#ind");
+  ind.style.left = b.offsetLeft + "px"; ind.style.width = b.offsetWidth + "px";
+}
+function tegnFane(id) {
+  const body = $(`#p-${id} .panel-body`), verktoy = $(`#p-${id} .ph-verktoy`);
+  if (!bygget[id]) { ({ stilling: byggStilling, dag: byggDag, aksjer: byggAksjer, utvikling: () => {}, hver: () => {}, portefoljer: () => {} })[id](body, verktoy); bygget[id] = true; }
+  if (id === "utvikling") byggUtvikling(body, verktoy);
+  if (id === "hver") byggHver(body);
+  if (id === "portefoljer") byggPf(body);
+}
+
+/* ---------- 01 stilling ---------- */
+function nisseLinjer() {
+  if (!SP.length) return ["Ho ho ho! Nissen venter på at porteføljene skal legges inn.", "Når de er på plass, henger hver aksje som en kule på treet. Grønn når den tjener, rød når den taper."];
+  if (!startet) return [
+    `Ho ho ho! ${SP.length} deltakere har hengt ${POS.length} kuler på treet.`,
+    LAAS.laast ? "Porteføljene er låst og forseglet med fingeravtrykk. Ingen juks i år!" : "Porteføljene er ikke låst ennå. Nissen holder et øye med admin.",
+    "Børsklokka ringer onsdag 2. desember. Da begynner kulene å skifte farge."];
+  const L = [], [a, b] = RANG, z = RANG[RANG.length - 1];
+  L.push(`Ho ho ho! ${a.navn} leder med ${kr(a.total)}` + (b ? `, ${krAbs(a.total - b.total)} foran ${b.navn}.` : "."));
+  const rakett = [...SP].sort((x, y) => y.iDag - x.iDag)[0];
+  if (rakett && rakett.iDag > 0) L.push(`Dagens rakett er ${rakett.navn}, med ${kr(rakett.iDag)} siste handelsdag.`);
+  const ok = POS.filter(x => !x.p.feil);
+  if (ok.length) {
+    const best = ok.reduce((m, x) => x.p.gevinst > m.p.gevinst ? x : m), verst = ok.reduce((m, x) => x.p.gevinst < m.p.gevinst ? x : m);
+    if (best.p.gevinst > 0) L.push(`Fineste kule på treet: ${best.p.t} (${best.p.retning} for ${best.s.navn}) med ${kr(best.p.gevinst)}.`);
+    if (verst.p.gevinst < 0) L.push(`Kull i strømpa: ${verst.p.t} for ${verst.s.navn}, ${kr(verst.p.gevinst)}.`);
+  }
+  if (SP.length > 2 && z.total < 0) L.push(`${z.navn} trenger et juleunder (${kr(z.total)}).`);
+  return L;
+}
+function byggStilling(body) {
+  const img = el("img", { class: "nisse-bilde", alt: "Julenissen følger med på børsen" });
+  const fig = bilde(img, "nisse") ? img : el("div", { class: "nisse-bilde nisse-fb", text: "🎅", "aria-hidden": "true" });
+  const boble = el("div", { class: "boble" }, el("h3", { text: startet ? `Nissens dagsrapport · ${dMid(SIST)}` : "Nissens dagsrapport" }));
+  nisseLinjer().forEach((t, k) => boble.append(el("p", { text: t, style: `animation-delay:${.25 + k * .45}s` })));
+  body.append(el("div", { class: "glass nisse" }, fig, boble));
+
+  const t = el("table");
+  t.append(el("thead", {}, el("tr", {}, ...["Deltaker", "Totalt", "Avkastning", "", "Long", "Short", "Siste dag", "Utvikling", "Beste kule", "Verste kule"].map((h, i) => el("th", { text: h, class: i === 3 || i > 7 ? "l" : "" })))));
+  const tb = el("tbody");
+  if (!RANG.length) tb.append(el("tr", {}, el("td", { colspan: 10, class: "mut", text: "Ingen deltakere ennå." })));
+  const maks = Math.max(1, ...RANG.map(s => Math.abs(s.total)));
+  RANG.forEach((s, r) => {
+    const pickCelle = p => p ? el("td", { class: "l" }, el("span", { class: "tk", text: p.t + " " }), el("span", { class: "tag " + p.retning, text: p.retning }), " ", num(p.gevinst, kr)) : el("td", { class: "l mut", text: "–" });
+    const bar = el("span", { class: "bar" }, el("i", { class: s.total >= 0 ? "p" : "n", style: `width:${Math.abs(s.total) / maks * 50}%` }));
+    const tr = el("tr", { style: "cursor:pointer" },
+      el("td", {}, el("span", { class: "rank" + (r === 0 && startet ? " r1" : ""), text: String(r + 1) }), el("span", { class: "who", style: `color:${farge(s.i)}` }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), el("span", { style: "color:var(--text)", text: s.navn }))),
+      el("td", { style: "font:700 1rem 'Space Grotesk'" }, num(s.total, kr)), el("td", {}, num(s.pct, pct)), el("td", { class: "l" }, bar),
+      el("td", {}, num(s.L, kr)), el("td", {}, num(s.S, kr)), el("td", {}, num(s.iDag, kr)),
+      el("td", {}, spark(s.serie.total, 80, 24, farge(s.i))),
+      pickCelle(startet ? s.best : null), pickCelle(startet ? s.verst : null));
+    tr.addEventListener("click", () => velgFane("portefoljer", s.i));
+    tb.append(tr);
+  });
+  t.append(tb);
+  body.append(el("div", { class: "glass" }, el("div", { class: "tw" }, t)));
+}
+
+/* ---------- 02 utvikling ---------- */
+function byggUtvikling(body, verktoy) {
+  if (!verktoy.childElementCount) {
+    const seg = el("div", { class: "seg", role: "group", "aria-label": "Velg del av porteføljen" });
+    [["total", "Totalt"], ["long", "Long"], ["short", "Short"]].forEach(([k, t]) => {
+      const b = el("button", { type: "button", "aria-pressed": String(k === modus), text: t });
+      b.addEventListener("click", () => { modus = k; for (const x of seg.children) x.setAttribute("aria-pressed", String(x === b)); byggUtvikling(body, verktoy); });
+      seg.append(b);
+    });
+    verktoy.append(seg);
+  }
+  body.textContent = "";
+  const leg = el("div", { class: "legend" }), box = el("div", { class: "lin" });
+  body.append(el("div", { class: "glass chart-card" }, leg, box));
+  if (!SP.length) { box.append(tomt("Grafen vises når porteføljene er lagt inn.")); return; }
+  if (SP.length > 1) SP.forEach(s => leg.append(el("span", {}, el("i", { style: `background:${farge(s.i)};box-shadow:0 0 8px ${farge(s.i)}` }), s.navn)));
+  if (!startet) { box.append(tomt("Utviklingen vises fra første handelsdag, onsdag 2. desember.")); return; }
+  linjediagram(box, SP.map(s => ({ navn: s.navn, farge: farge(s.i), verdier: s.serie[modus] })), { direkte: true, aria: "Akkumulert gevinst per deltaker" });
+}
+
+/* ---------- 03 hver deltaker ---------- */
+function byggHver(body) {
+  body.textContent = "";
+  const grid = el("div", { class: "smaa" }); body.append(grid);
+  if (!SP.length) { grid.append(el("div", { class: "glass pad mut", text: "Vises når porteføljene er lagt inn." })); return; }
+  const alle = SP.flatMap(s => s.serie.total), dom = [Math.min(0, ...alle), Math.max(0, ...alle)];
   RANG.forEach((s, r) => {
     const g = el("div", { class: "lin" });
-    const kort = el("div", { class: "card mini", tabindex: 0, role: "button", "aria-label": `Se porteføljen til ${s.navn}` },
-      el("div", { class: "mini-head" }, el("span", { class: "who" }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), `${r + 1}. ${s.navn}`), el("b", { class: cls(s.total), text: kr(s.total) })),
-      el("div", { class: "mini-sub" }, el("span", {}, "Long ", num(s.L, kr)), el("span", {}, "Short ", num(s.S, kr))),
-      g);
-    const aapne = () => { velgPf(s.i); $("#portefoljer").scrollIntoView(); };
-    kort.addEventListener("click", aapne);
-    kort.addEventListener("keydown", e => { if (e.key === "Enter") aapne(); });
-    box.append(kort);
-    if (!startet) g.append(el("div", { class: "chart-empty", style: "padding:40px 8px", text: "Starter 2. desember" }));
+    const kort = el("div", { class: "glass mini", tabindex: 0, role: "button", "aria-label": `Se porteføljen til ${s.navn}` },
+      el("div", { class: "mini-head" }, el("span", { class: "who" }, el("span", { class: "sw", style: `background:${farge(s.i)};color:${farge(s.i)}` }), `${r + 1}. ${s.navn}`), el("b", { class: cls(s.total), text: kr(s.total) })),
+      el("div", { class: "mini-sub" }, el("span", {}, "Long ", num(s.L, kr)), el("span", {}, "Short ", num(s.S, kr))), g);
+    const aapne = () => { velgFane("portefoljer", s.i); $("#app").scrollIntoView({ behavior: ROLIG ? "auto" : "smooth" }); };
+    kort.addEventListener("click", aapne); kort.addEventListener("keydown", e => { if (e.key === "Enter") aapne(); });
+    grid.append(kort);
+    if (!startet) g.append(el("div", { class: "chart-empty", style: "padding:42px 8px", text: "Starter 2. desember" }));
     else linjediagram(g, [{ navn: "Totalt", farge: farge(s.i), verdier: s.serie.total }], { kompakt: true, hoyde: 150, yDomene: dom, aria: `Utvikling for ${s.navn}` });
   });
 }
 
-/* Graf for én deltaker: totalt, long og short */
-const smalSkjerm = () => innerWidth < 560;
-function pfGraf(s) {
-  const box = $("#pf-graf"); if (!box || !s) return;
-  if (!startet) { box.textContent = ""; box.append(el("div", { class: "chart-empty", style: "padding:40px 8px", text: "Grafen vises fra første handelsdag, onsdag 2. desember." })); return; }
-  linjediagram(box, [
-    { navn: "Totalt", farge: farge(s.i), verdier: s.serie.total, bredde: 3 },
-    { navn: "Long", farge: "var(--text-2)", verdier: s.serie.long, bredde: 1.5 },
-    { navn: "Short", farge: "var(--text-2)", verdier: s.serie.short, bredde: 1.5, strek: "5 4" }
-  ], { direkte: true, hoyde: smalSkjerm() ? 240 : 280, aria: `Utvikling for ${s.navn}: totalt, long og short` });
-}
-
-/* ---------- dag for dag ---------- */
-function dagForDag() {
-  const t = $("#tbl-dag");
-  t.append(el("thead", {}, el("tr", {}, el("th", { text: "Dato" }), ...RANG.map(s => el("th", {}, el("span", { class: "who", style: "justify-content:flex-end;width:100%" }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), s.navn))))));
+/* ---------- 04 dag for dag ---------- */
+function byggDag(body) {
+  const t = el("table");
+  t.append(el("thead", {}, el("tr", {}, el("th", { text: "Dato" }), ...RANG.map(s => el("th", {}, el("span", { class: "who", style: `justify-content:flex-end;width:100%;color:${farge(s.i)}` }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), el("span", { style: "color:var(--muted)", text: s.navn })))))));
   const tb = el("tbody");
-  if (!startet || !SP.length) { tb.append(el("tr", {}, el("td", { colspan: RANG.length + 1, class: "mut", text: "Tabellen fylles ut fra onsdag 2. desember." }))); t.append(tb); return; }
-  for (let j = N - 1; j >= 1; j--) {
+  if (!startet || !SP.length) tb.append(el("tr", {}, el("td", { colspan: RANG.length + 1, class: "mut", text: "Tabellen fylles ut fra onsdag 2. desember." })));
+  else for (let j = N - 1; j >= 1; j--) {
     const best = Math.max(...SP.map(s => s.serie.total[j]));
     tb.append(el("tr", {}, el("td", { text: dMid(AKSE[j]) }), ...RANG.map(s => {
       const v = s.serie.total[j], dv = v - s.serie.total[j - 1], leder = v === best;
@@ -603,22 +965,13 @@ function dagForDag() {
     })));
   }
   t.append(tb);
+  body.append(el("div", { class: "glass" }, el("div", { class: "tw" }, t)));
 }
 
-/* ---------- porteføljer ---------- */
-let valgt = RANG.length ? RANG[0].i : null;
-function spark(verdier, w = 74, h = 22) {
-  const svg = sv("svg", { width: w, height: h, class: "spark", "aria-hidden": "true" });
-  if (verdier.length < 2) return svg;
-  const mn = Math.min(0, ...verdier), mx = Math.max(0, ...verdier), sp = mx - mn || 1;
-  const X = j => 1 + (j / (verdier.length - 1)) * (w - 2), Y = v => h - 2 - ((v - mn) / sp) * (h - 4);
-  svg.append(sv("line", { x1: 0, x2: w, y1: Y(0), y2: Y(0), stroke: "var(--grid)", "stroke-width": 1 }));
-  svg.append(sv("path", { d: verdier.map((v, j) => (j ? "L" : "M") + X(j).toFixed(1) + " " + Y(v).toFixed(1)).join(" "), fill: "none", stroke: "var(--text-2)", "stroke-width": 1.5, "stroke-linejoin": "round" }));
-  return svg;
-}
+/* ---------- 05 porteføljer ---------- */
 function posTabell(liste, retning) {
   const t = el("table");
-  t.append(el("thead", {}, el("tr", {}, ...["Aksje", "Valuta", "Start", "Siste", "Kurs", "Valuta-effekt", "I NOK", "Gevinst", "I dag", ""].map(h => el("th", { text: h })))));
+  t.append(el("thead", {}, el("tr", {}, ...["Aksje", "Valuta", "Start", "Siste", "Kurs", "Valuta-effekt", "I NOK", "Gevinst", "Siste dag", ""].map(h => el("th", { text: h })))));
   const tb = el("tbody");
   for (const p of liste) tb.append(el("tr", {},
     el("td", {}, el("span", { class: "tk", text: p.t }), el("span", { class: "nm", text: `${p.navn !== p.id ? p.navn + " · " : ""}${p.borsNavn || p.bors}` }), p.feil ? el("span", { class: "err", text: p.feil }) : null),
@@ -629,96 +982,110 @@ function posTabell(liste, retning) {
   t.append(tb, el("tfoot", {}, el("tr", {}, el("td", { text: "Sum " + retning, colspan: 7, class: "l" }), el("td", {}, num(sum, kr)), el("td", {}, num(sumD, kr)), el("td"))));
   return el("div", { class: "tw" }, t);
 }
-function velgPf(i) {
-  valgt = i;
-  for (const b of $("#pf-tabs").children) b.setAttribute("aria-pressed", String(+b.dataset.i === i));
-  const s = SP[i], box = $("#pf"); box.textContent = "";
-  if (!s) { box.append(el("div", { class: "pad mut", text: "Ingen spillere ennå." })); return; }
-  const r = RANG.indexOf(s) + 1;
-  box.append(el("div", { class: "pf-head" },
-    el("h3", {}, el("span", { class: "sw", style: `background:${farge(s.i)};width:16px;height:16px` }), s.navn),
+function byggPf(body) {
+  body.textContent = "";
+  if (!SP.length) { body.append(el("div", { class: "glass pad mut", text: "Ingen deltakere ennå." })); return; }
+  const piller = el("div", { class: "piller", role: "group", "aria-label": "Velg deltaker" });
+  RANG.forEach(s => {
+    const b = el("button", { type: "button", "aria-pressed": String(s.i === valgt) }, el("span", { class: "sw", style: `background:${farge(s.i)};color:${farge(s.i)}` }), s.navn);
+    b.addEventListener("click", () => { valgt = s.i; byggPf(body); });
+    piller.append(b);
+  });
+  const s = SP[valgt] || RANG[0], r = RANG.indexOf(s) + 1;
+  const verdi = (v, f) => { const b = el("b", { class: cls(v) }); telle(b, v, f, 800); return b; };
+  const kpier = el("div", { class: "kpier" },
     el("div", { class: "kpi" }, el("small", { text: "Plass" }), el("b", { text: `${r} av ${SP.length}` })),
-    el("div", { class: "kpi" }, el("small", { text: "Totalt" }), el("b", {}, num(s.total, kr))),
-    el("div", { class: "kpi" }, el("small", { text: "Avkastning" }), el("b", {}, num(s.pct, pct))),
-    el("div", { class: "kpi" }, el("small", { text: "Siste dag" }), el("b", {}, num(s.iDag, kr)))));
-  const leg = el("div", { class: "legend", style: "padding:4px 8px 6px" },
-    el("span", {}, el("i", { style: `background:${farge(s.i)};height:3px` }), "Totalt"),
+    el("div", { class: "kpi" }, el("small", { text: "Totalt" }), verdi(s.total, kr)),
+    el("div", { class: "kpi" }, el("small", { text: "Avkastning" }), verdi(s.pct, pct)),
+    el("div", { class: "kpi" }, el("small", { text: "Long" }), verdi(s.L, kr)),
+    el("div", { class: "kpi" }, el("small", { text: "Short" }), verdi(s.S, kr)),
+    el("div", { class: "kpi" }, el("small", { text: "Siste dag" }), verdi(s.iDag, kr)));
+  const leg = el("div", { class: "legend", style: "padding:4px 10px 8px" },
+    el("span", {}, el("i", { style: `background:${farge(s.i)};height:3px;box-shadow:0 0 8px ${farge(s.i)}` }), "Totalt"),
     el("span", {}, el("i", { style: "background:var(--text-2)" }), "Long"),
     el("span", {}, el("i", { style: "background:repeating-linear-gradient(90deg,var(--text-2) 0 5px,transparent 5px 9px)" }), "Short"));
-  box.append(el("div", { class: "pf-chart" }, leg, el("div", { class: "lin", id: "pf-graf" })));
-  pfGraf(s);
-  box.append(el("div", { class: "pf-body" },
-    el("h4", {}, el("span", { class: "tag long", text: "Long" }), "tjener når kursen stiger"), posTabell(s.long, "long"),
-    el("h4", {}, el("span", { class: "tag short", text: "Short" }), "tjener når kursen faller"), posTabell(s.short, "short")));
-}
-function portefoljer() {
-  const tabs = $("#pf-tabs");
-  RANG.forEach(s => {
-    const b = el("button", { type: "button", "data-i": s.i, "aria-pressed": "false" }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), s.navn);
-    b.addEventListener("click", () => velgPf(s.i));
-    tabs.append(b);
-  });
-  velgPf(valgt);
+  const graf = el("div", { class: "lin" });
+  body.append(piller, el("div", { class: "glass" },
+    el("div", { class: "pf-navn" }, el("span", { class: "sw", style: `background:${farge(s.i)};color:${farge(s.i)};width:16px;height:16px` }), s.navn),
+    kpier, el("div", { style: "padding:0 8px 6px" }, leg, graf),
+    el("div", { class: "pf-del" },
+      el("h4", {}, el("span", { class: "tag long", text: "Long" }), "tjener når kursen stiger"), posTabell(s.long, "long"),
+      el("h4", {}, el("span", { class: "tag short", text: "Short" }), "tjener når kursen faller"), posTabell(s.short, "short"))));
+  if (!startet) graf.append(el("div", { class: "chart-empty", style: "padding:40px 8px", text: "Grafen vises fra første handelsdag, onsdag 2. desember." }));
+  else linjediagram(graf, [
+    { navn: "Totalt", farge: farge(s.i), verdier: s.serie.total, bredde: 3 },
+    { navn: "Long", farge: "var(--text-2)", verdier: s.serie.long, bredde: 1.5 },
+    { navn: "Short", farge: "var(--text-2)", verdier: s.serie.short, bredde: 1.5, strek: "5 4" }
+  ], { direkte: true, hoyde: innerWidth < 560 ? 240 : 290, aria: `Utvikling for ${s.navn}: totalt, long og short` });
 }
 
-/* ---------- aksjer ---------- */
-function aksjer() {
-  const map = new Map();
-  for (const s of SP) for (const p of [...s.long, ...s.short]) {
-    if (!map.has(p.id)) map.set(p.id, { p, long: [], short: [] });
-    map.get(p.id)[p.retning].push(s);
+/* ---------- 06 aksjer ---------- */
+function byggAksjer(body) {
+  const rader = [...UNIKE].sort((a, b) => (b.p.retNok ?? -9) - (a.p.retNok ?? -9));
+  if (!rader.length) { body.append(el("div", { class: "glass pad mut", text: "Ingen aksjer valgt ennå." })); return; }
+  const fliser = el("div", { class: "fliser" });
+  for (const r of rader) {
+    const v = startet ? r.p.retNok || 0 : 0, a = Math.min(.42, Math.abs(v) * 4 + .04);
+    const bg = v > 0 ? `rgba(62,230,154,${a})` : v < 0 ? `rgba(255,92,122,${a})` : "rgba(255,255,255,.04)";
+    const eiere = el("div", { class: "eiere" });
+    r.long.forEach(s => eiere.append(el("span", { text: "▲ " + s.navn }))); r.short.forEach(s => eiere.append(el("span", { text: "▼ " + s.navn })));
+    fliser.append(el("div", { class: "flis", style: `--fb:${bg}`, title: r.p.navn },
+      el("div", { class: "tk", text: r.p.t }), el("span", { class: "nm", text: r.p.navn }),
+      el("div", { class: "pr num", text: startet ? pct(r.p.retNok) : "–" }), eiere));
   }
-  const rader = [...map.values()].sort((a, b) => (b.p.retNok ?? -9) - (a.p.retNok ?? -9));
-  const t = $("#tbl-aksjer");
+  body.append(fliser);
+  const t = el("table");
   t.append(el("thead", {}, el("tr", {}, ...["Aksje", "Børs", "Kurs", "I NOK", "Long", "Short"].map((h, i) => el("th", { text: h, class: i > 3 || i === 1 ? "l" : "" })))));
   const tb = el("tbody");
-  if (!rader.length) tb.append(el("tr", {}, el("td", { colspan: 6, class: "mut", text: "Ingen aksjer valgt ennå." })));
-  const folk = arr => { const td = el("td", { class: "l" }); arr.forEach((s, k) => td.append(el("span", { class: "who", style: "margin-right:10px;font-weight:500" }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), s.navn))); if (!arr.length) td.append(el("span", { class: "mut", text: "–" })); return td; };
+  const folk = arr => { const td = el("td", { class: "l" }); arr.forEach(s => td.append(el("span", { class: "who", style: `margin-right:10px;font-weight:500;color:${farge(s.i)}` }, el("span", { class: "sw", style: `background:${farge(s.i)}` }), el("span", { style: "color:var(--text)", text: s.navn })))); if (!arr.length) td.append(el("span", { class: "mut", text: "–" })); return td; };
   for (const r of rader) tb.append(el("tr", {},
     el("td", {}, el("span", { class: "tk", text: r.p.t }), el("span", { class: "nm", text: r.p.navn })),
     el("td", { class: "mut l", text: r.p.borsNavn || r.p.bors }), el("td", {}, num(r.p.retLok, pct)), el("td", { style: "font-weight:600" }, num(r.p.retNok, pct)),
     folk(r.long), folk(r.short)));
   t.append(tb);
+  body.append(el("div", { class: "glass" }, el("div", { class: "tw" }, t)));
 }
 
-/* ---------- regler ---------- */
-function regler() {
-  const box = $("#regeltekst");
-  const ul = el("ul");
-  [
-    "Hver spiller velger 5 europeiske aksjer å gå long i og 5 å shorte. Alle europeiske børser teller.",
-    "Startkurs er sluttkursen tirsdag 1. desember 2026. Konkurransen varer til og med 24. desember. Oslo og Xetra er stengt på julaften, så der gjelder siste handelsdag før.",
-    `Hver posisjon er en fiktiv innsats på ${nf0.format(STAKE)} kr, altså ${nf0.format(STAKE * 10)} kr per spiller. Long tjener når kursen stiger, short tjener når den faller (gevinst = −innsats × kursendring).`,
-    "Alt regnes om til NOK med dagens valutakurs mot NOK. Valutabevegelser påvirker derfor resultatet. Short i en valuta som styrker seg mot NOK taper også på valutaen.",
-    "Utbytte, lånekostnad og kurtasje holdes utenfor. Det er ren kursendring.",
-    "Flere kan velge samme aksje. Vinneren er den med høyest samlet gevinst i kroner etter siste handelsdag.",
-    "Tickere skrives slik de står på børsen (f.eks. EQNR på Oslo Børs og NOVO B i København)."
-  ].forEach(t => ul.append(el("li", { text: t })));
+/* ---------- varsler ---------- */
+function varsler() {
+  const liste = [...(D.advarsler || [])], sett = new Set();
+  for (const { p } of POS) if (p.feil && !sett.has(p.id)) { sett.add(p.id); liste.push(`${p.t} (${p.borsNavn || p.bors}): ${p.feil}`); }
+  if (!liste.length) return;
+  const ul = el("ul"); liste.forEach(t => ul.append(el("li", { text: t })));
+  $("#varsler").append(el("div", { class: "varsel" + (LAAS.laast && !LAAS.ok ? " feil" : ""), role: "status" }, el("b", { text: "Sjekk dette:" }), ul));
+}
+
+/* ---------- slutt ---------- */
+function slutt() {
+  bilde($("#slutt-bg"), "reinsdyr");
   const hist = `https://github.com/${I.github_repo}/commits/${I.github_branch}/kilde/data/picks.json`;
-  const laas = el("div", { class: "notice " + (LAAS.laast ? (LAAS.ok ? "info" : "err") : ""), style: "margin:4px 0 14px" });
-  if (LAAS.laast) {
-    laas.append(el("b", { text: LAAS.ok ? "🔒 Porteføljene er låst og uendret. " : "⚠️ Porteføljene er endret etter låsing! " }),
-      `Låst ${new Date(LAAS.tid).toLocaleString("nb-NO", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Oslo" })}. `,
-      "Fingeravtrykk (SHA-256): ", el("span", { class: "fp", text: LAAS.fingeravtrykk || "–" }), ". ",
-      el("a", { href: hist, target: "_blank", rel: "noopener", text: "Se full endringslogg på GitHub" }), ".");
-  } else laas.append(el("b", { text: "Ikke låst ennå. " }), "Admin legger inn porteføljene og låser dem før børsåpning onsdag 2. desember. Etter låsing kan ingenting endres uten at det synes her.");
-  box.append(laas);
-  box.append(ul, el("p", { class: "mut", style: "font-size:.84rem;margin-bottom:0", text: "Kurser fra Yahoo Finance. Hentes automatisk hver time i børstiden på hverdager og etter børsslutt. Kursene kan ha noe forsinkelse." }));
+  const p = $("#slutt-tekst");
+  if (LAAS.laast) p.append(LAAS.ok ? "🔒 Porteføljene ble låst " : "⚠️ Porteføljene er endret etter låsing! De ble låst ",
+    new Date(LAAS.tid).toLocaleString("nb-NO", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Oslo" }) + ". Fingeravtrykk: ",
+    el("span", { class: "fp", text: LAAS.fingeravtrykk || "–" }), ". ", el("a", { href: hist, target: "_blank", rel: "noopener", text: "Se endringsloggen" }), ".");
+  else p.append("Porteføljene legges inn av admin og låses før børsåpning onsdag 2. desember. Etter låsing kan ingenting endres uten at det synes her.");
+  $("#bunn").append(el("span", { text: `Julekuler 2026 · ${SP.length} deltakere` }),
+    el("span", { text: "Kurser: Yahoo Finance, oppdateres hver time i børstiden" }),
+    D.oppdatert ? el("span", { text: "Sist hentet " + new Date(D.oppdatert).toLocaleString("nb-NO", { timeZone: "Europe/Oslo" }) }) : null,
+    el("a", { href: "admin.html", text: "Admin" }));
 }
 
-/* ---------- nav-markering ---------- */
-function navSpy() {
-  const lenker = [...document.querySelectorAll("nav.tabs a")];
-  const obs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) lenker.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
-  }), { rootMargin: "-40% 0px -55% 0px" });
-  document.querySelectorAll("main section").forEach(s => obs.observe(s));
-}
-
-header(); varsler(); stilling(); graf(); smaa(); dagForDag(); portefoljer(); aksjer(); regler(); navSpy();
-$("#footer").append(`Julekuler 2026 · ${SP.length} deltakere · Kurser: Yahoo Finance` + (D.oppdatert ? ` · Data hentet ${new Date(D.oppdatert).toLocaleString("nb-NO", { timeZone: "Europe/Oslo" })}` : "") + " · ", el("a", { href: "admin.html", text: "Admin" }));
-const alleGrafer = () => { graf(); smaa(); if (valgt != null) pfGraf(SP[valgt]); };
-let rt, sistW = innerWidth; addEventListener("resize", () => { if (innerWidth === sistW) return; sistW = innerWidth; clearTimeout(rt); rt = setTimeout(alleGrafer, 120); });
+/* ---------- start ---------- */
+const fx = el("button", { class: "fx", type: "button", "aria-pressed": String(!ROLIG), title: "Slå snø, slede og animasjoner av eller på", text: ROLIG ? "✨ Effekter av" : "✨ Effekter på" });
+fx.addEventListener("click", () => { try { localStorage.setItem("jk_fx", ROLIG ? "1" : "0"); } catch {} location.reload(); });
+$("#topp").append(fx);
+sno(); hero(); tape(); lagFaner(); varsler(); tre(); slutt();
+const start = (location.hash || "").slice(1);
+velgFane(FANER.some(f => f.id === start) ? start : "stilling");
+parallakse();
+let rt, sistW = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === sistW) return; sistW = innerWidth; clearTimeout(rt);
+  rt = setTimeout(() => { if (["utvikling", "hver", "portefoljer"].includes(aktiv)) tegnFane(aktiv); }, 150);
+});
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (FANER.some(f => f.id === h)) velgFane(h); });
+if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => plasserInd()); document.querySelectorAll("#tabs button").forEach(b => ro.observe(b)); }
+document.fonts && document.fonts.ready.then(() => { plasserInd(); storrelse(); });
 })();
 </script>
 </body>

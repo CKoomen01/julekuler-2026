@@ -57,6 +57,7 @@ jobs:
           cp julekuler-2026.html _site/index.html
           cp julekuler-2026.html _site/julekuler-2026.html
           cp admin.html _site/admin.html
+          if [ -d bilder ]; then cp -r bilder _site/; fi
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

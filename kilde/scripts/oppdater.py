@@ -299,8 +299,10 @@ def hent_alt(innst: dict, spillere: list[dict], gammel: dict) -> dict:
 def bygg(innst: dict, laas: dict, spillere: list[dict], advarsler: list[str], kurser: dict) -> None:
     offentlig = [{"navn": s["navn"], "long": [p["id"] for p in s["long"]], "short": [p["id"] for p in s["short"]]}
                  for s in spillere]
+    manifest = les_json(ROT / "bilder" / "bilder.json", {})
+    bilder = {k: f"bilder/{v}" for k, v in manifest.items() if (ROT / "bilder" / v).exists()}
     data = {"innstillinger": innst, "laas": laas, "spillere": offentlig, "advarsler": advarsler,
-            "borser": [{"kode": b[0], "navn": b[1]} for b in BORSER], **kurser}
+            "borser": [{"kode": b[0], "navn": b[1]} for b in BORSER], "bilder": bilder, **kurser}
     admin = {k: data[k] for k in ("innstillinger", "laas", "borser", "oppdatert")}
     for mal, ut in SIDER.items():
         js = json.dumps(admin if mal == "admin.html" else data, ensure_ascii=False,
