@@ -80,10 +80,10 @@ button{font:inherit;color:inherit}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--pos);box-shadow:0 0 10px var(--pos)}
 .dot.gul{background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .podium{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,4vw,48px);flex-wrap:wrap;margin-top:28px;min-height:110px}
-.pk{display:flex;flex-direction:column;align-items:center;width:124px;text-decoration:none;color:inherit;cursor:pointer}
+.pk{display:flex;flex-direction:column;align-items:center;width:168px;text-decoration:none;color:inherit;cursor:pointer}
 .pk svg{display:block;overflow:visible;transform-origin:50% 0;animation:sving 3.6s ease-in-out infinite alternate}
 .pk:nth-child(2) svg{animation-delay:-1.2s}.pk:nth-child(3) svg{animation-delay:-2.1s}
-.pk .bn{font:600 .95rem "Space Grotesk";margin-top:6px;max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk .bn{font:600 .92rem/1.25 "Space Grotesk";margin-top:6px;max-width:168px;text-align:center;text-wrap:balance}
 .pk .bv{font:700 1.15rem "Space Grotesk"}
 .pk .bp{font-size:.8rem;color:var(--muted)}
 .tom{color:var(--text-2);padding:12px;background:rgba(12,20,40,.5);border:1px solid var(--glass-b);border-radius:14px;backdrop-filter:blur(8px)}
@@ -105,12 +105,12 @@ button{font:inherit;color:inherit}
 .tre-sticky{position:sticky;top:12px;height:calc(100vh - 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .tre{position:relative;--vekst:.18}
 .tre-lag{position:absolute;inset:0;clip-path:inset(0 0 calc((1 - var(--vekst)) * 100%) 0);transition:clip-path .3s ease-out}
-.tre-lag img,.tre-lag svg{position:absolute;inset:0;width:100%;height:100%}
-.tre-lag img{object-fit:cover;mix-blend-mode:screen}
+.tre-lag img,.tre-lag svg,.tre-lag canvas{position:absolute;inset:0;width:100%;height:100%}
+.tre-lag img{object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 58% 56% at 50% 54%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 58% 56% at 50% 54%,#000 72%,transparent 100%)}
 .front{position:absolute;left:10%;right:10%;height:2px;top:calc(var(--vekst) * 100%);background:linear-gradient(90deg,transparent,var(--gold),#fff,var(--gold),transparent);box-shadow:0 0 22px 5px rgba(255,211,107,.45);transition:top .3s ease-out,opacity .4s;pointer-events:none}
 .stjerne{position:absolute;left:50%;transform:translate(-50%,-55%);border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 0 14px rgba(255,211,107,.9)) drop-shadow(0 0 40px rgba(255,211,107,.5));animation:stjerne 2.6s ease-in-out infinite}
 @keyframes stjerne{50%{filter:drop-shadow(0 0 22px rgba(255,230,150,1)) drop-shadow(0 0 70px rgba(255,211,107,.7))}}
-.leder-merke{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 .78rem "Space Grotesk";padding:4px 10px;border-radius:999px;background:rgba(12,20,40,.75);border:1px solid rgba(255,211,107,.45);color:var(--gold);pointer-events:none}
+.leder-merke{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis;font:600 .78rem "Space Grotesk";padding:4px 10px;border-radius:999px;background:rgba(12,20,40,.75);border:1px solid rgba(255,211,107,.45);color:var(--gold);pointer-events:none}
 .kule{position:absolute;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;opacity:0;scale:.15;transition:opacity .45s,scale .6s cubic-bezier(.34,1.56,.64,1)}
 .kule.synlig{opacity:var(--o,1);scale:1}
 .kule .sv{display:block;transform-origin:50% 0;animation:sving var(--t,4s) ease-in-out var(--d,0s) infinite alternate}
@@ -190,7 +190,7 @@ tfoot td{font-weight:700;border-top:1px solid var(--glass-b);border-bottom:none}
 
 /* ---------- nissen ---------- */
 .nisse{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center;padding:16px}
-.nisse-bilde{width:190px;height:190px;border-radius:16px;object-fit:cover;box-shadow:0 0 0 1px var(--glass-b),0 18px 40px rgba(0,0,0,.4)}
+.nisse-bilde{width:190px;height:190px;border-radius:16px;object-fit:cover;object-position:32% 40%;box-shadow:0 0 0 1px var(--glass-b),0 18px 40px rgba(0,0,0,.4)}
 .nisse-fb{display:grid;place-items:center;font-size:90px;background:radial-gradient(circle at 30% 30%,#ff7a8f,#6d0a1c)}
 .boble{position:relative;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--glass-b)}
 .boble::before{content:"";position:absolute;left:-9px;top:34px;width:16px;height:16px;background:#1a2540;border-left:1px solid var(--glass-b);border-bottom:1px solid var(--glass-b);transform:rotate(45deg)}
@@ -271,7 +271,7 @@ tfoot td{font-weight:700;border-top:1px solid var(--glass-b);border-bottom:none}
 }
 @media (max-width:560px){
   th,td{padding:9px 8px}
-  .pk{width:96px}
+  .pk{width:104px}.pk .bn{font-size:.8rem;max-width:104px}
   .tabs{top:8px}
   .tabs button{padding:9px 13px;font-size:.86rem}
   .slede{width:70vw}
@@ -568,12 +568,15 @@ function tape() {
 }
 
 /* ---------- juletreet ---------- */
-const TRE = { topp: .05, bunn: .92, halv: .40 };   // tregeometri som andel av bildet
+// Tregeometri som andel av boksen: fototreet (3:4) eller det tegnede reservetreet (9:16)
+const TRE = BILDER.tre ? { topp: .012, bunn: .965, halv: .5, aspekt: 1086 / 1448, k0: .11, k1: .78 }
+                       : { topp: .05, bunn: .92, halv: .40, aspekt: 9 / 16, k0: .15, k1: .72 };
 let treBoks = null;
 function tre() {
   const lagE = $("#tre-lag");
   const img = el("img", { alt: "" });
-  if (!bilde(img, "tre")) lagE.append(treSvg()); else { lagE.append(img); img.addEventListener("error", () => lagE.append(treSvg()), { once: true }); }
+  img.addEventListener("load", () => { const c = nokkelUt(img); if (c) img.replaceWith(c); }, { once: true });
+  if (!bilde(img, "tre")) lagE.append(treSvg()); else { lagE.append(img); img.addEventListener("error", () => { Object.assign(TRE, { topp: .05, bunn: .92, halv: .40, aspekt: 9 / 16 }); lagE.append(treSvg()); storrelse(); }, { once: true }); }
 
   // stjerne
   const stj = el("button", { class: "stjerne", type: "button", "aria-label": RANG.length && startet ? `Lederen: ${RANG[0].navn}` : "Stjerna" });
@@ -590,7 +593,7 @@ function tre() {
   const kuler = $("#kuler"), tip = $("#kule-tip");
   liste.forEach(({ p, s }, k) => {
     const t = (k + .5) / Math.max(M, 1);
-    const y = .15 + .72 * Math.pow(t, .92);
+    const y = TRE.k0 + TRE.k1 * Math.pow(t, .92);
     const halv = TRE.halv * (y - TRE.topp) / (TRE.bunn - TRE.topp);
     const vinkel = k * 2.39996 + .7, dybde = (Math.sin(vinkel) + 1) / 2;
     const x = .5 + halv * .8 * Math.cos(vinkel);
@@ -616,10 +619,21 @@ function tre() {
   storrelse();
   addEventListener("resize", storrelse);
 }
+// Gjør den svarte bakgrunnen i fototreet gjennomsiktig (virker ikke fra file://, da brukes en myk maske)
+function nokkelUt(img) {
+  try {
+    const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4) { const m = Math.max(p[i], p[i + 1], p[i + 2]); if (m < 44) p[i + 3] = Math.max(0, Math.min(255, (m - 10) * 7.5)); }
+    x.putImageData(d, 0, 0); c.setAttribute("aria-hidden", "true");
+    return c;
+  } catch { return null; }
+}
 function storrelse() {
   const kol = $(".tre-sticky"), boks = $("#tre");
   const maksH = kol.clientHeight - 90, maksW = kol.clientWidth;
-  let h = Math.min(maksH, maksW * 16 / 9), w = h * 9 / 16;
+  let h = Math.min(maksH, maksW / TRE.aspekt), w = h * TRE.aspekt;
   boks.style.width = w + "px"; boks.style.height = h + "px";
   const basis = Math.max(14, Math.min(30, w / 17));
   document.querySelectorAll(".kule").forEach(k => k.style.setProperty("--s", (basis * parseFloat(k.style.getPropertyValue("--sk"))).toFixed(1) + "px"));
