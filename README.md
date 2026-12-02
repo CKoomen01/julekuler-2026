@@ -18,6 +18,7 @@ Aksjekonkurranse der hver deltaker velger 5 europeiske aksjer long og 5 short.
 | `kilde/data/innstillinger.json` | Datoer, innsats per posisjon og GitHub-repo |
 | `kilde/data/kurser.json` | Hentede kurser og valuta. Genereres automatisk. |
 | `kilde/mal/` | Malene for dashboardet og adminsiden (design og beregninger) |
+| `kilde/worker/` | Cloudflare Worker (`julekuler-kurser`) som henter live-kurser når siden åpnes. Deploy: `npx wrangler deploy` i mappen. |
 | `kilde/scripts/oppdater.py` | Finner aksjene, henter kurser fra Yahoo Finance og bygger HTML-filene |
 | `.github/workflows/oppdater.yml` | Kjører skriptet hver time i børstiden og publiserer på GitHub Pages |
 
@@ -30,6 +31,10 @@ Aksjekonkurranse der hver deltaker velger 5 europeiske aksjer long og 5 short.
 5. Når alle har ✓, trykker du **Lås porteføljene** før børsåpning 2. desember.
 
 Etter låsing kan porteføljene ikke endres fra adminsiden. Dashboardet viser tidspunktet for låsingen og et fingeravtrykk (SHA-256) av porteføljene. Hvis filen likevel endres, viser dashboardet en rød advarsel. Hele endringsloggen ligger åpent på GitHub.
+
+## Oppdatering av kurser
+
+Siden henter ferske kurser fra Cloudflare-Workeren hver gang den åpnes, og sjekker etter nye kurser hvert 5. minutt mens den står åpen. Svarer ikke Workeren, brukes kursene som GitHub-jobben har bygget inn (planlagte kjøringer på GitHub kan bli forsinket eller hoppet over).
 
 ## Kjøre lokalt
 
