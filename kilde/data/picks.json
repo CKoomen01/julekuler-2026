@@ -2,5 +2,147 @@
   "laast": false,
   "laast_tid": null,
   "fingeravtrykk": null,
-  "spillere": []
+  "spillere": [
+    {
+      "navn": "Cornelis Andreas Peter Thiel Koomen",
+      "long": [
+        {
+          "ticker": "KMAR",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "EPR",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "NOD",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "SALM",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "NAS",
+          "bors": "OSL"
+        }
+      ],
+      "short": [
+        {
+          "ticker": "PSO",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "EQNR",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "HAUTO",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "APR",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "VEI",
+          "bors": "OSL"
+        }
+      ]
+    },
+    {
+      "navn": "Andreas Petra Doksrød",
+      "long": [
+        {
+          "ticker": "MOWI",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "SALM",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "BAKKA",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "LSG",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "AUSS",
+          "bors": "OSL"
+        }
+      ],
+      "short": [
+        {
+          "ticker": "TGS",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "AKSO",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "SUBC",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "ODL",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "BORR",
+          "bors": "OSL"
+        }
+      ]
+    },
+    {
+      "navn": "Vegard Tafsern Syversen",
+      "long": [
+        {
+          "ticker": "DSRT",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "PSO",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "FRO",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "ENTRA",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "MOWI",
+          "bors": "OSL"
+        }
+      ],
+      "short": [
+        {
+          "ticker": "VOW",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "XPLRA",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "TRMED",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "2020",
+          "bors": "OSL"
+        },
+        {
+          "ticker": "NOM",
+          "bors": "OSL"
+        }
+      ]
+    }
+  ]
 }
