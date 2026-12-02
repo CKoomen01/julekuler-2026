@@ -1,7 +1,7 @@
 {
-  "laast": false,
-  "laast_tid": null,
-  "fingeravtrykk": null,
+  "laast": true,
+  "laast_tid": "2026-12-02T19:38:30+00:00",
+  "fingeravtrykk": "91b6e23c47a079ef821ac0b1baee07b0f4b3fa4af449b1e1bc9d799fa23e7cd5",
   "spillere": [
     {
       "navn": "Cornelis Andreas Peter Thiel Koomen",
@@ -29,7 +29,7 @@
       ],
       "short": [
         {
-          "ticker": "PSO",
+          "ticker": "PRS",
           "bors": "OSL"
         },
         {
@@ -105,7 +105,7 @@
           "bors": "OSL"
         },
         {
-          "ticker": "PSO",
+          "ticker": "PRS",
           "bors": "OSL"
         },
         {
