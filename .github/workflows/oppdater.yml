@@ -2,7 +2,9 @@ name: Oppdater kurser
 
 on:
   schedule:
-    # Hver time i europeisk børstid (UTC) på hverdager, pluss etter børsslutt
+    # Hver time i europeisk børstid (UTC) på hverdager, pluss etter børsslutt.
+    # GitHub kan forsinke eller hoppe over planlagte kjøringer; siden henter
+    # uansett live-kurser fra Cloudflare-Workeren når den åpnes.
     - cron: "15 8-16 * * 1-5"
     - cron: "45 16 * * 1-5"
     - cron: "30 19 * * 1-5"
@@ -10,28 +12,23 @@ on:
     branches: [main]
     paths:
       - "kilde/**"
+      - "bilder/**"
       - ".github/workflows/oppdater.yml"
   workflow_dispatch:
-
-permissions:
-  contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: oppdater
   cancel-in-progress: false
 
 jobs:
-  oppdater:
+  bygg:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -60,8 +57,29 @@ jobs:
           if [ -d bilder ]; then cp -r bilder _site/; fi
 
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
-      - id: deploy
+
+  publiser:
+    # Egen jobb: gir den opplastede pakken tid til å bli synlig for publiseringen
+    needs: bygg
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://ckoomen01.github.io/julekuler-2026/
+    steps:
+      - id: forsok1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Vent litt før nytt forsøk
+        if: steps.forsok1.outcome == 'failure'
+        run: sleep 30
+
+      - id: forsok2
+        if: steps.forsok1.outcome == 'failure'
         uses: actions/deploy-pages@v4
